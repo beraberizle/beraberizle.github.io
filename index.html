@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; media-src https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/peerjs@1.5.4/ https://cdn.jsdelivr.net/npm/mqtt@5.10.1/ https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline'; img-src data: https://i.ytimg.com; media-src https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action 'none'">
 <title>Birlikte İzle</title>
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -192,7 +192,6 @@ background:radial-gradient(circle at 50% 38%,var(--card) 0%,var(--bg) 70%);trans
 body.admin .adm-only{display:inline-flex}
 body.guest.admin #bLock{display:inline-flex}
 .ftx{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;font-size:11px}
-.ftx #admBox{display:inline-flex;gap:6px}
 .ftx input{width:92px;min-height:28px;padding:0 8px;font-size:16px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx);opacity:.55}
 .ftx input:focus{opacity:1}
 .ftx button{min-height:28px;padding:0 10px;font-size:12px}
@@ -478,6 +477,7 @@ button.dng{background:#c62828;color:#fff;border:0}
   reset(){apply(DEF);try{localStorage.removeItem('bi_color')}catch(e){}}};
 })();
 </script>
+<style>#typ{min-height:18px;padding:0 6px;font-size:12px;font-style:italic;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
 </head>
 <body>
 <div id="intro" role="img" aria-label="OP-N Digital Sunar"><div><div class="t"></div><div class="ln"></div><div class="s">Sunar</div></div></div>
@@ -537,14 +537,14 @@ button.dng{background:#c62828;color:#fff;border:0}
     <div id="log"><div class="m sys">Arkadaşın linke tıklayınca yazışabilirsiniz.</div></div>
     <div id="emo"></div>
     <div id="rbar" hidden><div id="rtx"></div><button class="alt" id="rx" aria-label="Yanıtı iptal et">✕</button></div>
-    <div class="msgrow"><button class="alt ib" id="bEmo" disabled>😊</button><button class="alt ib" id="bPic" disabled>📷</button><input id="msg" placeholder="Mesaj yaz..." disabled maxlength="1000"><button id="bSend" disabled>Gönder</button></div>
+    <div id="typ" translate="no" role="status"></div><div class="msgrow"><button class="alt ib" id="bEmo" disabled>😊</button><button class="alt ib" id="bPic" disabled>📷</button><input id="msg" placeholder="Mesaj yaz..." disabled maxlength="1000"><button id="bSend" disabled>Gönder</button></div>
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v19</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"><span id="admS" role="status"></span><span id="admBox"><input id="admC" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="kod" aria-label="Yönetici kodu"><button class="alt" id="admB">Gir</button></span></div><div class="cr">opancial &amp; midlake'in emekleriyle hazırlanmıştır.</div></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Birlikte%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v19</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"></div><div class="cr">opancial &amp; midlake'in emekleriyle hazırlanmıştır.</div></footer>
 </div>
 
-<div id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umT"><div class="box"><h2 id="umT"></h2><p id="umP">Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika boyunca bu odaya giremez.</p><div class="acts"><button class="alt" id="umMute"></button><button class="alt" id="umKick"></button><button class="alt" id="umX">Vazgeç</button></div></div></div>
+<div id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umT"><div class="box"><h2 id="umT"></h2><p id="umP">Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika giremez, oda da kilitlenir.</p><div class="acts"><button class="alt" id="umMute"></button><button class="alt" id="umKick"></button><button class="alt" id="umAdm"></button><button class="alt" id="umX">Vazgeç</button></div></div></div>
 <div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ve emojin</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişilere gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="20" autocomplete="nickname" placeholder="Adın veya takma adın"><p class="mu" id="ndLock" hidden style="margin:0 0 8px">🔒 Yönetici olduğun için adının yanında yönetici logosu görünür ve değiştirilemez. Yönetici olmazsan emojin geri gelir.</p><div id="ndEmo" role="group" aria-label="Emoji seç"></div><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
 <div id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lgb"><div class="lgh"><b id="lgT"></b><button class="alt" id="lgX" aria-label="Kapat">✕ Kapat</button></div><div class="lgt" id="lgt" role="tablist"></div><div class="lgc" id="lgC" tabindex="0"></div></div></div>
 <div id="lc" hidden role="dialog" aria-modal="true" aria-labelledby="lcT"><div class="box"><h2 id="lcT">📍 Konum izni (açık rıza)</h2><p>Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman <b>Tercihlerim</b> bölümünden geri alabilirsin.</p><p><button class="il" id="lcMore">Açık rıza metnini oku</button></p><div class="acts"><button class="alt" id="lcNo">Vazgeç</button><button id="lcYes">İzin veriyorum</button></div></div></div>
@@ -568,21 +568,24 @@ let myEmo='';try{myEmo=okEmo(localStorage.getItem(isHost?'bi_emo_h':'bi_emo'),''
 if(myEmo){PEB[ME]=myEmo;if(isHost)BDG[0]=0}
 function nm(h){const s=document.createElement('span');s.append(N(h)+' ');if(BDG[h]){const i=document.createElement('i');i.className='bdg';i.setAttribute('role','img');i.setAttribute('aria-label','Yönetici');s.append(i)}else s.append(PEB[h]);return s}
 const base=location.href.split('#')[0];
+/* BURAYI DOLDUR: kendi TURN sunucunun bilgileri (Metered, Cloudflare vb. hesabından). Biçim:
+   {urls:['turn:SUNUCU:80','turns:SUNUCU:443?transport=tcp'],username:'KULLANICI',credential:'PAROLA'} */
+const MY_TURN=[];
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},
  {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'},
- {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+ ...MY_TURN]};
 const ERR={'network':'internet veya sunucu bağlantısı yok','server-error':'bağlantı sunucusu hata verdi','socket-error':'bağlantı sunucusuna ulaşılamadı','socket-closed':'bağlantı sunucusu kapandı','browser-incompatible':'tarayıcı desteklemiyor','webrtc':'doğrudan bağlantı kurulamadı'};
 const why=t=>ERR[t]||t;
 let hostId=null,guestRedial=null;const conns=[null,null,null,null],toks=[null,null,null,null],lastLeftS=[0,0,0,0];
 const isConn=()=>isHost?conns.some(c=>c&&c.open):!!(conn&&conn.open);
 let myTok;
-try{myTok=localStorage.getItem('bi_tok')}catch(e){}
-if(!myTok){try{myTok=sessionStorage.getItem('bi_tok')}catch(e){}}
-if(!myTok){try{myTok=(window.name.match(/bi_tok=(\w+)/)||[])[1]}catch(e){}}
+try{myTok=localStorage.getItem('bi_tok2')}catch(e){}
+if(!myTok){try{myTok=sessionStorage.getItem('bi_tok2')}catch(e){}}
+if(!myTok){try{myTok=(window.name.match(/bi_tok2=(\w+)/)||[])[1]}catch(e){}}
 if(!myTok)myTok=rid().slice(2);
-try{localStorage.setItem('bi_tok',myTok)}catch(e){}
-try{sessionStorage.setItem('bi_tok',myTok)}catch(e){}
-try{if(!/bi_tok=/.test(window.name))window.name+=' bi_tok='+myTok}catch(e){}
+try{localStorage.setItem('bi_tok2',myTok)}catch(e){}
+try{sessionStorage.setItem('bi_tok2',myTok)}catch(e){}
+try{if(!/bi_tok2=/.test(window.name))window.name+=' bi_tok2='+myTok}catch(e){}
 let fullTries=0,lockTries=0,lastLockLog=0;
 function showRetry(){if(!isHost)$('retryBar').hidden=false}
 $('bRetry').onclick=()=>location.reload();
@@ -699,8 +702,8 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 function send(o,to){
  if(isHost){let ok=false;for(let k=1;k<MAXP;k++){const c=conns[k];if(c&&c.open&&(to===undefined||to===k)){try{c.send(o);ok=true}catch(e){}}}return ok}
  if(conn&&conn.open){conn.send(o);return true}return false}
-const RELAY=new Set(['chat','imgc','edit','rx','bb','fb','car','sea']);
-const MT=new Set(['chat','imgc','edit','rx','sug','pv','stk']);
+const RELAY=new Set(['typ','chat','imgc','edit','rx','bb','fb','car','sea']);
+const MT=new Set(['typ','chat','imgc','edit','rx','sug','pv','stk']);
 function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PEB[0]=myEmo||DEMO[0];BDG[0]=myEmo?0:1;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
@@ -709,7 +712,7 @@ function hostStat(){const n=PON.slice(1).filter(Boolean).length;status(n?'bağl�
 function wire(c,k){
  const host=isHost;
  const ok=()=>{
-  if(host){if(conns[k]!==c)return;send({t:'slot',s:k},k);roster();hostStat();log(N(k)+' bağlandı 🎉');
+  if(host){if(conns[k]!==c)return;send({t:'slot',s:k},k);if(ADM[k])send({t:'adm',a:'ok'},k);roster();hostStat();if(!c.sw)log(N(k)+' bağlandı 🎉');
    if(curId)send({t:'load',id:curId,time:cur,p:playing},k);try{pollSync(k)}catch(e){}}
   else{if(conn!==c||full)return;seen=Date.now();send({t:'name',n:myName,e:myEmo});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});}
   if(host)ui(true)};
@@ -731,6 +734,32 @@ function wire(c,k){
   if(conn===c&&!c.open){try{c.close()}catch(e){}conn=null;status('bağlantı kurulamadı');
    log('Bağlantı kurulamadı. Ağ engelliyor olabilir: Wi-Fi yerine mobil veriyle (veya tersini) dene.');showRetry()}},c.mq?45000:20000)}
 
+/* ===== UÇTAN UCA ŞİFRELEME (yedek hat) =====
+   Kurucunun açık anahtarı davet linkinin # kısmındadır (sunuculara gitmez). Her izleyici kurucuyla kendine özel bir anahtar türetir. */
+const TE=new TextEncoder(),TD=new TextDecoder(),EC={name:'ECDH',namedCurve:'P-256'};
+const b64=u=>btoa(String.fromCharCode.apply(null,u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const sha=async u=>new Uint8Array(await crypto.subtle.digest('SHA-256',u));
+const aes=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function seal(key,text,aad){const iv=crypto.getRandomValues(new Uint8Array(12));let bin=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:TE.encode(aad)},key,TE.encode(text)));
+ const all=new Uint8Array(12+bin.length);all.set(iv);all.set(bin,12);let out='';for(let i=0;i<all.length;i+=8192)out+=String.fromCharCode.apply(null,all.subarray(i,i+8192));return btoa(out)}
+async function unseal(key,data,aad){const a=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+ return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12),additionalData:TE.encode(aad)},key,a.subarray(12))))}
+async function roomInfo(pub){const h=await sha(TE.encode('t'+pub));
+ return{T:'opn-bi2/'+Array.from(h.subarray(0,16),x=>x.toString(16).padStart(2,'0')).join(''),K:await aes(await sha(TE.encode('h'+pub)))}}
+async function pairKey(priv,pubB64,sid){const pub=await crypto.subtle.importKey('raw',unb64(pubB64),EC,false,[]);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:pub},priv,256)),x=TE.encode(sid),all=new Uint8Array(bits.length+x.length);
+ all.set(bits);all.set(x,bits.length);return aes(await sha(all))}
+const roomPub=(location.hash.match(/[#&]k=([\w-]{87})(?![\w-])/)||[])[1]||'';
+let hostKey=null;
+async function loadHostKey(fresh){
+ let j=null;if(!fresh){try{j=JSON.parse(localStorage.getItem('bi_key'))}catch(e){}}
+ try{if(j)hostKey={pub:j.pub,priv:await crypto.subtle.importKey('jwk',j.priv,EC,false,['deriveBits'])}}catch(e){j=null}
+ if(!j){const p=await crypto.subtle.generateKey(EC,true,['deriveBits']),pub=b64(new Uint8Array(await crypto.subtle.exportKey('raw',p.publicKey)));
+  try{localStorage.setItem('bi_key',JSON.stringify({pub,priv:await crypto.subtle.exportKey('jwk',p.privateKey)}))}catch(e){}
+  hostKey={pub,priv:p.privateKey}}}
+const linkFor=id=>base+'#r='+id+(hostKey?'&k='+hostKey.pub:'');
+
 /* YEDEK HAT: doğrudan bağlantı (WebRTC) kurulamazsa mesajlar herkese açık MQTT sunucuları üzerinden taşınır.
    Farklı ağlardaki / mobil verideki cihazlar için bu hat güvenilirdir. Konu adı tahmin edilemez oda koduna bağlıdır. */
 const hasPeer=typeof Peer!=='undefined';
@@ -751,11 +780,14 @@ function mqGet(){
   next()});
  mqP.catch(()=>{mqP=null});
  return mqP}
-function MqConn(){this.cl=null;this.out='';this.tok='';this.sid='';this.open=false;this.closed=false;this.mq=true;this.h={};this.last=Date.now();this.silent=false;this.host=false;this.hh=null;this.metadata={};
+function MqConn(){this.cl=null;this.out='';this.tok='';this.sid='';this.open=false;this.closed=false;this.mq=true;this.h={};this.last=Date.now();this.silent=false;this.host=false;this.hh=null;this.metadata={};this.key=null;this.seq=0;this.rn=0;this.q=Promise.resolve();this.rq=Promise.resolve();
  this.iv=setInterval(()=>{if(this.open&&Date.now()-this.last>16000){this.silent=true;this.close()}},3000)}
 MqConn.prototype.on=function(e,f){(this.h[e]=this.h[e]||[]).push(f);return this};
 MqConn.prototype.emit=function(e,...a){(this.h[e]||[]).slice().forEach(f=>{try{f(...a)}catch(x){}})};
-MqConn.prototype.pub=function(o){if(!this.cl||!this.out)return;o.tok=this.tok;o.s=this.sid;try{this.cl.publish(this.out,JSON.stringify(o))}catch(e){}};
+MqConn.prototype.pub=function(o){if(!this.cl||!this.out||!this.key)return;o.n=++this.seq;const body=JSON.stringify(o),cl=this.cl,out=this.out,key=this.key,sid=this.sid,aad=(this.host?'h':'g')+sid;
+ this.q=this.q.then(async()=>{cl.publish(out,JSON.stringify({s:sid,e:await seal(key,body,aad)}))}).catch(()=>{})};
+/* şifresi çözülemeyen veya tekrar gönderilen paketler yok sayılır */
+MqConn.prototype.take=function(e){this.rq=this.rq.then(async()=>{const d=await unseal(this.key,e,(this.host?'g':'h')+this.sid);if(d.n>this.rn){this.rn=d.n;this.rx(d)}}).catch(()=>{})};
 MqConn.prototype.send=function(d){if(this.open)this.pub({k:'m',d})};
 MqConn.prototype.close=function(){if(this.closed)return;const was=this.open;this.open=false;this.closed=true;clearInterval(this.iv);
  if(was&&!this.silent)this.pub({k:'b'});
@@ -767,35 +799,47 @@ MqConn.prototype.rx=function(d){this.last=Date.now();
  else if(d.k==='b'){this.silent=true;this.close()}};
 /* izleyici tarafı */
 function mqDial(){
- const mc=new MqConn();mc.tok=myTok;mc.sid=rid().slice(2,12);
- mqGet().then(c=>{if(mc.closed)return;mc.cl=c;const T='opn-bi/'+room,gt=T+'/g/'+myTok;mc.out=T+'/h';c.subscribe(gt);
-  mc.hh=(topic,m)=>{if(topic!==gt)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid)mc.rx(d)};mqH.push(mc.hh);
-  const hello=()=>{if(mc.closed||mc.open)return;mc.pub({k:'h'});setTimeout(hello,2000)};hello()}).catch(()=>{});
+ const mc=new MqConn();mc.sid=rid().slice(2,14);
+ if(!roomPub){log('Bu davet linki eski veya eksik. Kurucudan yeni link iste.');return mc}
+ (async()=>{const R=await roomInfo(roomPub),me=await crypto.subtle.generateKey(EC,false,['deriveBits']);
+  const p=b64(new Uint8Array(await crypto.subtle.exportKey('raw',me.publicKey)));
+  mc.key=await pairKey(me.privateKey,roomPub,mc.sid);
+  const c=await mqGet();if(mc.closed)return;mc.cl=c;const gt=R.T+'/g/'+mc.sid;mc.out=R.T+'/h';c.subscribe(gt);
+  mc.hh=(topic,m)=>{if(topic!==gt||m.length>200000)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid&&typeof d.e==='string')mc.take(d.e)};mqH.push(mc.hh);
+  const hello=async()=>{if(mc.closed||mc.open)return;
+   const e=await seal(R.K,JSON.stringify({t:Date.now()}),'hello'+mc.sid+p),d=await seal(mc.key,JSON.stringify({tok:myTok}),'tok'+mc.sid);
+   c.publish(mc.out,JSON.stringify({k:'h',s:mc.sid,p,e,d}));setTimeout(hello,2000)};
+  hello()})().catch(()=>{});
  return mc}
 /* kurucu tarafı */
-let mqTopic=null,mqReg={},mqAccept=null,mqHostH=null;
+let mqTopic=null,mqReg={},mqAccept=null,mqHostH=null,mqSeen=new Set(),mqQ=Promise.resolve();
 function mqHostStop(){if(mqHostH){const i=mqH.indexOf(mqHostH);if(i>=0)mqH.splice(i,1)}mqHostH=null;mqTopic=null;
  Object.values(mqReg).forEach(m=>{m.silent=true;try{m.close()}catch(e){}});mqReg={}}
-function mqHostStart(id,accept){
- mqAccept=accept;const T='opn-bi/'+id;if(mqTopic===T)return;mqHostStop();mqTopic=T;
- mqGet().then(c=>{if(mqTopic!==T)return;c.subscribe(T+'/h');
-  mqHostH=(topic,m)=>{if(topic!==T+'/h')return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
-   if(!d||typeof d.tok!=='string'||d.tok.length>40||typeof d.s!=='string'||d.s.length>20)return;
-   let mc=mqReg[d.tok];
-   if(d.k==='h'){
-    if(!mc||mc.sid!==d.s||mc.closed){
-     if(mc){mc.silent=true}
-     mc=new MqConn();mc.host=true;mc.cl=c;mc.out=T+'/g/'+d.tok;mc.tok=d.tok;mc.sid=d.s;mc.metadata={tok:d.tok};mqReg[d.tok]=mc;
-     mqAccept(mc);mc.open=true;mc.pub({k:'w'});mc.emit('open')}
-    else mc.pub({k:'w'})}
-   else if(mc&&mc.sid===d.s)mc.rx(d)};
-  mqH.push(mqHostH)}).catch(()=>{})}
+function mqHostStart(accept){
+ mqAccept=accept;const pub=hostKey&&hostKey.pub;if(!pub||mqTopic===pub)return;mqHostStop();mqTopic=pub;
+ (async()=>{const R=await roomInfo(pub),priv=hostKey.priv,c=await mqGet();if(mqTopic!==pub)return;c.subscribe(R.T+'/h');
+  const onHello=async d=>{
+   if(typeof d.p!=='string'||d.p.length!==87||typeof d.e!=='string'||typeof d.d!=='string')return;
+   const h=await unseal(R.K,d.e,'hello'+d.s+d.p);if(!(Math.abs(Date.now()-h.t)<6e5))return;
+   const key=await pairKey(priv,d.p,d.s),tok=String((await unseal(key,d.d,'tok'+d.s)).tok||'').slice(0,40);
+   if(mqTopic!==pub||!/^\w{8,40}$/.test(tok))return;
+   let mc=mqReg[tok];
+   if(mc&&mc.sid===d.s&&!mc.closed){mc.pub({k:'w'});return}
+   if(mqSeen.has(d.s))return;mqSeen.add(d.s);
+   if(mc){mc.silent=true}
+   mc=new MqConn();mc.host=true;mc.cl=c;mc.out=R.T+'/g/'+d.s;mc.sid=d.s;mc.key=key;mc.metadata={tok};mqReg[tok]=mc;
+   mqAccept(mc);mc.open=true;mc.pub({k:'w'});mc.emit('open')};
+  mqHostH=(topic,m)=>{if(topic!==R.T+'/h'||m.length>200000)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
+   if(!d||typeof d.s!=='string'||d.s.length>20)return;
+   if(d.k==='h'){mqQ=mqQ.then(()=>onHello(d)).catch(()=>{});return}
+   const mc=Object.values(mqReg).find(x=>x.sid===d.s);if(mc&&typeof d.e==='string')mc.take(d.e)};
+  mqH.push(mqHostH)})().catch(()=>{mqTopic=null})}
 
 function startHost(id,tries){
  tries=tries||0;hostId=id;
- link=base+'#r='+id;$('bCopy').disabled=false;
+ link=linkFor(id);$('bCopy').disabled=false;
  peer=hasPeer?new Peer(id,{config:ICE}):NOPEER;
- peer.on('open',i=>{link=base+'#r='+i;$('bCopy').disabled=false;hostStat()});
+ peer.on('open',i=>{link=linkFor(i);$('bCopy').disabled=false;hostStat()});
  const accept=c=>{
   const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40);
   if(tok&&banned(tok)){c.on('open',()=>{try{c.send({t:'kick',b:1})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
@@ -806,14 +850,15 @@ function startHost(id,tries){
    if(!k)for(let j=1;j<MAXP;j++)if(!conns[j]&&Date.now()-lastLeftS[j]>=120000){k=j;break}  /* ayrılan kişinin yeri 2 dk ayrılır */
    if(k){toks[k]=tok;MUTE[k]=0;ADM[k]=0;BDG[k]=0;PN[k]=dName(k);PE[k]=DEMO[k];PD[k]=''}}
   if(!k){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},600)});return}  /* oda dolu */
-  if(conns[k]){const o=conns[k];conns[k]=null;try{o.close()}catch(e){}}
-  conns[k]=c;wire(c,k)};
- peer.on('connection',accept);mqHostStart(id,accept);
+  const take=()=>{if(conns[k]){const o=conns[k];conns[k]=null;try{o.close()}catch(e){}}conns[k]=c;wire(c,k)};
+  /* çalışan yedek hat, yeni doğrudan hat gerçekten açılmadan bırakılmaz */
+  if(!c.mq&&conns[k]&&conns[k].mq&&conns[k].open)c.on('open',()=>{if(toks[k]===tok){c.sw=true;take()}});else take()};
+ peer.on('connection',accept);mqHostStart(accept);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
   if(e.type==='unavailable-id'){ /* eski oturum sunucuda temizlenene kadar AYNI linkle tekrar dene */
    if(tries<28){status('oda hazırlanıyor, eski oturum temizleniyor...');setTimeout(()=>{try{peer.destroy()}catch(x){}startHost(id,tries+1)},2500)}
-   else{const n=rid();try{localStorage.setItem('bi_room',n)}catch(x){}startHost(n)}}
+   else{const n=rid();try{localStorage.setItem('bi_room2',n)}catch(x){}startHost(n)}}
   else if(['network','socket-error','socket-closed','server-error'].includes(e.type)){
    status('sunucuya ulaşılamadı, tekrar deneniyor...');setTimeout(()=>{try{peer.destroy()}catch(x){}startHost(id,0)},4000)}
   else status('hata: '+why(e.type))})}
@@ -827,6 +872,11 @@ function startGuest(){
    const o=conn;conn=null;if(o){try{o.close()}catch(e){}}
    conn=mqDial();wire(conn)},direct?4000:0)};
  guestRedial=()=>{tries=0;max=60;setTimeout(dial,2500)};
+ let upg=null;
+ setInterval(()=>{if(upg||kicked||full||!conn||!conn.mq||!conn.open||!hasPeer||peer.destroyed||!peer.open)return;
+  const c=upg=peer.connect(room,{reliable:true,metadata:{tok:myTok}});if(!c){upg=null;return}
+  c.on('open',()=>{if(!conn||!conn.mq||kicked){c.close();return}const old=conn;conn=c;c.sw=true;wire(c);old.silent=true;old.close()});
+  setTimeout(()=>{if(conn!==c){try{c.close()}catch(e){}}upg=null},15000)},20000);
  peer.on('open',dial);setTimeout(()=>{if(!conn)dial()},hasPeer?3000:0);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
@@ -843,17 +893,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;lock
 lock();
 if(typeof Peer==='undefined'&&typeof mqtt==='undefined'){status('bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)');showRetry()}
 else if(room)startGuest();
-else{let id=null;try{id=localStorage.getItem('bi_room')}catch(e){}
- if(!id||!/^bi[0-9a-f]{24}$/.test(id)){id=rid();try{localStorage.setItem('bi_room',id)}catch(e){}}
- startHost(id)}
+else{let id=null;try{id=localStorage.getItem('bi_room2')}catch(e){}
+ if(!id||!/^bi[0-9a-f]{24}$/.test(id)){id=rid();try{localStorage.setItem('bi_room2',id)}catch(e){}}
+ hostId=id;loadHostKey().then(()=>startHost(id)).catch(()=>status('güvenli anahtar oluşturulamadı (https gerekli)'))}
 
 $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
 $('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;
- for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;BDG[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}const n=rid();try{localStorage.setItem('bi_room',n)}catch(e){}
+ for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;BDG[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}const n=rid();try{localStorage.setItem('bi_room2',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}ui(false);chips();$('bCopy').disabled=true;
- try{peer.destroy()}catch(e){}startHost(n);log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
+ try{peer.destroy()}catch(e){}hostId=n;loadHostKey(true).then(()=>startHost(n));log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
 
 /* içerik filtresi: dini, siyasi, ırkçı kötü yorumlar */
 const MOD=(()=>{
@@ -930,7 +980,18 @@ function stkShow(f,mine,o){sukiFx();const i=document.createElement('img');i.src=
 function suki(t,r){if(t.toLowerCase()!==':suki'||!(isHost||ADMOK))return false;const id=mid(),ts=Date.now();
  if(!send({t:'stk',i:id,ts,r})&&!isHost)log('Bağlantı yok: bunu yalnızca sen görüyorsun');
  stkShow(ME,true,{id,ts,r});return true}
-function sendMsg(){const t=$('msg').value.trim().slice(0,1000);if(!t)return;
+/* ===== "yazıyor…" göstergesi ===== */
+const TYP=new Map();let typSent=0,typIdle=0;
+function typDraw(){const a=[...TYP.keys()].filter(k=>PON[k]).map(k=>N(k).replace(BADGE,'').trim()),de=document.documentElement.lang==='de';
+ $('typ').textContent=!a.length?'':a.join(de?' und ':' ve ')+(de?(a.length>1?' schreiben…':' schreibt…'):' yazıyor…')}
+function typSet(k,on){if(!Number.isInteger(k)||k<0||k>=MAXP||k===ME)return;clearTimeout(TYP.get(k));
+ if(on)TYP.set(k,setTimeout(()=>typSet(k,false),5000));else TYP.delete(k);typDraw()}
+function typMine(on){clearTimeout(typIdle);if(on){typIdle=setTimeout(()=>typMine(false),3000);if(Date.now()-typSent<2000)return;typSent=Date.now()}else{if(!typSent)return;typSent=0}
+ send({t:'typ',on})}
+$('msg').addEventListener('input',()=>typMine(!!$('msg').value.trim()));
+$('msg').addEventListener('blur',()=>typMine(false));
+new MutationObserver(typDraw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function sendMsg(){typMine(false);const t=$('msg').value.trim().slice(0,1000);if(!t)return;
  if(MOD(t)){log(BLOCKED);return}
  if(editId){const d=$('log').querySelector('[data-id="'+qid(editId)+'"]'),x=d&&d.querySelector('.tx');
   if(!d||!x){cancelEdit();return}
@@ -1132,15 +1193,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!isHost&&
 
 /* video önerisi (Kurucu onaylar) */
 function suggest(id,from){if(!okSrc(id)||pend>=5)return;pend++;
- const box=document.createElement('div'),im=document.createElement('img'),info=document.createElement('div'),row=document.createElement('div');
+ const box=document.createElement('div');box.className='sgb';const im=document.createElement('img'),info=document.createElement('div'),row=document.createElement('div');
  if(!isUrl(id)){im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';im.className='pic';im.style.cursor='default'}
  info.textContent='Bir video önerdi 🎬'+(isUrl(id)?' ('+new URL(id).hostname+')':'');row.className='row2';
  let done=false,it=SUGS.find(s=>s.v===id);
  const fin=s=>{if(done)return;done=true;pend--;row.textContent=s};
- if(!it){it={v:id,f:from,cl:[]};SUGS.push(it)}
- it.cl.push(fin);sugArm();
+ const ext=isUrl(id)&&!okDrive(id);
+ if(!it){it={v:id,f:from,cl:[]};if(!ext)SUGS.push(it)}
+ it.cl.push(fin);if(!ext)sugArm();
  const yes=document.createElement('button');yes.textContent='✓ Kabul et';
- yes.onclick=()=>{if(done)return;fin('✓ Kabul edildi');sugClear();load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true},from)};
+ yes.onclick=()=>{if(done||(ext&&!confirm('Video sunucusu: '+new URL(id).hostname+'\nBu sunucu izleyen herkesin IP adresini görebilir. Devam edilsin mi?')))return;fin('✓ Kabul edildi');sugClear();load(id,0,true);send({t:'load',id,time:0,p:true});send({t:'sugres',ok:true},from)};
  const no=document.createElement('button');no.className='alt';no.textContent='✕ Reddet';
  no.onclick=()=>{if(done)return;fin('✕ Reddedildi');send({t:'sugres',ok:false},from);sugDrop1(it,fin)};
  row.append(yes,no);box.append(...(isUrl(id)?[]:[im]),info,row);msg(from,false,box,{sn:'🎬 Video önerisi'})}
@@ -1151,10 +1213,10 @@ function recv(m){
  if(kicked||!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
  if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);roster()}return}
- if(t==='slot'){lockTries=0;fullTries=0;if(ADMOK)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status('bağlı',true);ui(true);log('Bağlandınız! 🎉')}return}
+ if(t==='slot'){lockTries=0;fullTries=0;const sw=!!(conn&&conn.sw);if(ADMOK&&!sw)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status(conn&&conn.mq?'bağlı (yedek hat)':'bağlı',true);ui(true);if(!sw)log('Bağlandınız! 🎉')}return}
  if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
- if(t==='chat'){if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}const kalan=komut(String(m.x||'').slice(0,1000));if(kalan)msg(m.f,false,txt(kalan),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
+ if(t==='chat'){typSet(m.f,false);if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}const kalan=komut(String(m.x||'').slice(0,1000));if(kalan)msg(m.f,false,txt(kalan),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
  if(t==='stk'){if(isHost){if(!ADM[m.f])return;for(let j=1;j<MAXP;j++)if(j!==m.f)send(m,j)}
   stkShow(m.f,false,{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r)});return}
  if(t==='imgc'){
@@ -1174,6 +1236,7 @@ function recv(m){
  if(t==='car'){arcOp(CAR,m);return}
  if(t==='sea'){arcOp(SEA,m);return}
  if(t==='hbp'||t==='hbi'||t==='hbs'){hbRecv(m);return}
+ if(t==='typ'){typSet(m.f,!!m.on);return}
  if(t==='rx'){rxGet(m);return}
  if(t==='mute'){if(!isHost&&m.f===0)log(m.on?'Kurucu seni sessize aldı: mesajların ve önerilerin gösterilmiyor':'Kurucu seni sessizden çıkardı');return}
  if(isHost){ /* İzleyici sadece: ask, sug */
@@ -2193,25 +2256,12 @@ function gNotify(d){if($('gm').hidden)return;gnHide();
  e.addEventListener('pointermove',ev=>{if(y0!==null&&ev.clientY-y0<-30){y0=null;gnHide()}});
  e.addEventListener('pointerup',()=>{y0=null})}
 
-/* ===== YÖNETİCİ KODU: kodu giren izleyiciye kurucu yetkileri (kontrolü yalnızca kurucu yapar) ===== */
-const ADM_SALT='birlikte-izle-adm-v1',ADM_H='e0ccf7a733b42f614894c81dc403e798ef468be7953b751565937dc772ba83dd';
-let admFail=[];
-async function admHash(code){const c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,32),en=new TextEncoder();
- const k=await crypto.subtle.importKey('raw',en.encode(c),'PBKDF2',false,['deriveBits']);
- const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:en.encode(ADM_SALT),iterations:150000},k,256);
- return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* ===== YÖNETİCİ: yetkiyi yalnızca kurucu, kişi menüsünden verir ===== */
 function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0,d:ADM.slice()},k)}
-async function admTry(k,code){
- const now=Date.now();admFail=admFail.filter(t=>now-t<60000);
- if(admFail.length>=8){send({t:'adm',a:'no',r:'Çok fazla deneme. Bir dakika sonra tekrar dene.'},k);return}
- let ok=false;
- try{ok=(await admHash(code))===ADM_H}catch(e){}
- const c=conns[k];if(!c||!c.open)return;
- if(ok){ADM[k]=1;log('🛡️ '+N(k)+' yönetici kodunu girdi: yönetici oldu');send({t:'adm',a:'ok'},k);admPush();roster()}
- else{admFail.push(Date.now());send({t:'adm',a:'no',r:'Kod yanlış.'},k)}}
+function admGrant(k){if(!isHost||!(k>=1&&k<MAXP)||!PON[k])return;ADM[k]=ADM[k]?0:1;
+ send({t:'adm',a:ADM[k]?'ok':'off'},k);log('🛡️ '+N(k)+(ADM[k]?' yönetici oldu':' artık yönetici değil'));admPush();roster()}
 function admRecv(m){
  if(isHost){const k=m.f;if(!Number.isInteger(k)||k<1||k>=MAXP||typeof m.a!=='string')return;
-  if(m.a==='code'){if(typeof m.c==='string')admTry(k,m.c.slice(0,40));return}
   if(!ADM[k])return;
   if(m.a==='load'){if(okSrc(m.id)){sugClear();load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
   else if(m.a==='pp'){if(playing)cmd('pauseVideo');else cmd('playVideo')}
@@ -2221,17 +2271,13 @@ function admRecv(m){
   return}
  if(m.f!==0)return;
  if(m.a==='ok')admSet(true);
+ else if(m.a==='off')admSet(false);
  else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);for(let i=0;i<MAXP;i++)AADM[i]=m.d&&m.d[i]?1:0;chips()}
  else if(m.a==='no')admMsg(String(m.r||'Olmadı').slice(0,80))}
-let admT=0;
-function admMsg(t,keep){const e=$('admS');e.textContent=t;e.className=keep?'ok':'';clearTimeout(admT);if(!keep)admT=setTimeout(()=>{e.textContent=''},4500)}
-function admSet(on){ADMOK=!!on;document.body.classList.toggle('admin',ADMOK);$('admBox').hidden=ADMOK;
- if(ADMOK){admMsg('🛡️ Yönetici modu açık',1);log('🛡️ Yönetici modu açıldı: video açma, oynat/durdur, kilitleme ve sessize alma sende.')}
- else{AMUTE=[0,0,0,0];$('admS').textContent='';$('admC').value='';chips()}}
-function admGo(){const c=$('admC').value.trim();if(!c)return;
- if(!isConn()){admMsg('Önce odaya bağlan.');return}
- send({t:'adm',a:'code',c});$('admC').value='';admMsg('Kontrol ediliyor…')}
-$('admB').onclick=admGo;$('admC').onkeydown=e=>{if(e.key==='Enter')admGo()};
+function admMsg(t){log(t)}
+function admSet(on){if(ADMOK===!!on)return;ADMOK=!!on;document.body.classList.toggle('admin',ADMOK);
+ if(ADMOK){log('🛡️ Yönetici modu açıldı: video açma, oynat/durdur, kilitleme ve sessize alma sende.')}
+ else{AMUTE=[0,0,0,0];chips()}}
 $('bAP').onclick=()=>{if(ADMOK)send({t:'adm',a:'pp'})};
 if(isHost)setInterval(()=>{for(let k=1;k<MAXP;k++)if(ADM[k]&&!PON[k])ADM[k]=0;if(ADM.some(Boolean))admPush()},3000);
 
@@ -2337,10 +2383,10 @@ function kick(k,by){
  const who=N(k)+' '+PE[k],byTxt=by?' ('+N(by)+' · yönetici)':'';
  banAdd(toks[k]);
  if(c){try{c.send({t:'kick'})}catch(e){}}
- conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;lockSave();
+ conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;setLock(true);lockSave();
  if(c)setTimeout(()=>{try{c.close()}catch(e){}},700);
  try{sugDropFrom(k)}catch(e){}
- roster();hostStat();log('🚪 '+who+' odadan atıldı'+byTxt+'. 30 dakika giremez.');
+ roster();hostStat();log('🚪 '+who+' odadan atıldı'+byTxt+'. Oda kilitlendi; yeni kişi almak için kilidi aç.');
  if(!isConn())ui(false)}
 var kicked=false;
 function kickClose(){
@@ -2364,15 +2410,17 @@ function openUm(k){if(!(isHost||ADMOK)||!(k>=1&&k<MAXP)||!PON[k])return;UMK=k;UM
 function closeUm(){$('um').hidden=true;UMC=0}
 function umDraw(){const k=UMK,mt=isHost?MUTE[k]:AMUTE[k];
  $('umT').innerHTML=cgE(N(k)+' '+PE[k]);
+ $('umAdm').hidden=!isHost;$('umAdm').textContent=ADM[k]?'🛡️ Yöneticiliği kaldır':'🛡️ Yönetici yap';
  $('umMute').textContent=mt?'🔊 Sessizden çıkar':'🔇 Mesaj ve önerilerini sessize al';
  const noKick=!isHost&&AADM[k];$('umKick').hidden=!!noKick;
  $('umKick').textContent=UMC?'⚠️ Emin misin? Evet, odadan at':'🚪 Odadan at';
  $('umKick').className=UMC?'dng':'alt';
- $('umP').textContent=noKick?'Bu kişi yönetici, atılamaz.':'Atılan kişi 30 dakika boyunca bu odaya giremez.'}
+ $('umP').textContent=noKick?'Bu kişi yönetici, atılamaz.':'Atılan kişi 30 dakika giremez, oda da kilitlenir.'}
 function umRefresh(){if($('um').hidden)return;if(!(isHost||ADMOK)||!PON[UMK]||PN[UMK]!==UMN)closeUm();else umDraw()}
 $('umMute').onclick=()=>{const k=UMK;closeUm();muteToggle(k)};
 $('umKick').onclick=()=>{if(!UMC){UMC=1;umDraw();return}
  const k=UMK;closeUm();if(isHost)kick(k);else if(ADMOK)send({t:'adm',a:'kick',k})};
+$('umAdm').onclick=()=>{const k=UMK;closeUm();admGrant(k)};
 $('umX').onclick=closeUm;$('um').onclick=e=>{if(e.target===$('um'))closeUm()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('um').hidden)closeUm()});
 </script>
@@ -2427,7 +2475,7 @@ aydinlatma:{tab:'Aydınlatma',title:'KVKK Aydınlatma Metni',html:()=>`
 <li><b>PeerJS eşleştirme sunucusu ve TURN sunucuları:</b> oda kodu ve IP adresi, bağlantının kurulması için.</li>
 <li><b>Google ve Twilio STUN sunucuları:</b> IP adresin, doğrudan bağlantı yolunu bulmak için.</li>
 <li><b>Metered Open Relay TURN:</b> doğrudan bağlantı kurulamazsa trafik bu sunucu üzerinden aktarılır.</li>
-<li><b>Herkese açık MQTT sunucuları (EMQX, HiveMQ, Eclipse Mosquitto):</b> <b>yedek hat</b>. Doğrudan bağlantı kurulamazsa mesajlar bu sunuculardan geçebilir. Bu hatta içerik uygulama düzeyinde ayrıca şifrelenmez ve sunucular herkese açıktır. Bu yüzden şifre, kimlik, kart bilgisi gibi hassas bilgiler paylaşma.</li>
+<li><b>Herkese açık MQTT sunucuları (EMQX, HiveMQ, Eclipse Mosquitto):</b> <b>yedek hat</b>. Doğrudan bağlantı kurulamazsa mesajlar bu sunuculardan geçebilir. Bu hatta içerik uçtan uca şifrelenir; sunucular içeriği okuyamaz ancak IP adresi, zaman ve veri boyutu gibi bağlantı bilgilerini görebilir.</li>
 <li><b>Google (YouTube, Google Drive):</b> video oynatıcısı, video küçük resimleri, (karta dokunursan) kanal sayfası ve Google Drive’dan açtığın videonun akışı. Drive videosunda tarayıcın doğrudan Google’a bağlanır ve IP adresin Google’a görünür. Google’ın kendi gizlilik politikası geçerlidir.</li>
 <li><b>Open-Meteo:</b> yalnızca konum izni verdiysen, yaklaşık koordinat.</li>
 <li><b>Ziyaretçi sayacı (Abacus, CounterAPI):</b> sayfa her açıldığında ortak sayaç artırılır; IP adresin bu sağlayıcıya görünür.</li>
@@ -2465,7 +2513,7 @@ gizlilik:{tab:'Gizlilik',title:'Gizlilik Politikası',html:()=>`
 <li>Sayfada çıkan YouTube kanalı bildirimi sadece bir tanıtım kartıdır: izin istemez, seni takip etmez, dokunup dokunmadığını kaydetmeyiz.</li>
 </ul>
 <h3>Güvenlik</h3>
-<p>Oda kodu tahmin edilemeyecek şekilde rastgele üretilir ve oda dolunca yabancılar reddedilir. Bağlantılar aktarım sırasında HTTPS, WSS ve WebRTC (DTLS) ile şifrelenir. Ancak yedek hat olarak kullanılan herkese açık MQTT sunucularında içerik ayrıca uçtan uca şifrelenmez; kesin gizlilik gerektiren bilgiler paylaşma.</p>
+<p>Oda kodu tahmin edilemeyecek şekilde rastgele üretilir ve oda dolunca yabancılar reddedilir. Bağlantılar aktarım sırasında HTTPS, WSS ve WebRTC (DTLS) ile şifrelenir. Yedek hat olarak kullanılan herkese açık MQTT sunucularında içerik ayrıca uçtan uca şifrelenir. Davet linkini yalnızca güvendiğin kişilerle paylaş.</p>
 <h3>Davet linkin</h3>
 <p>Davet linkine sahip olan kişi odaya girebilir. Linki yalnızca güvendiğin kişiyle paylaş. Linkin başkasının eline geçtiğini düşünürsen <b>Yeni link</b> düğmesiyle eskisini iptal edebilirsin.</p>
 <h3>Çocuklar</h3>
@@ -2480,8 +2528,9 @@ cerez:{tab:'Çerezler',title:'Çerez Politikası',html:()=>`
 <p>Bu sitede <b>reklam, analiz veya takip amaçlı çerez kullanılmaz</b>. Site, çalışmak için gerekli bilgileri tarayıcının yerel depolamasında (localStorage ve sessionStorage) tutar. Çerezle aynı işi gördüğü için bunları da burada açıklıyoruz.</p>
 <h3>Zorunlu kayıtlar (onay gerekmez)</h3>
 <ul>
-<li><b>bi_tok</b>: odaya katılan cihazın kimlik belirteci. Aynı kişinin yeniden bağlanabilmesini sağlar.</li>
-<li><b>bi_room</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
+<li><b>bi_tok2</b>: odaya katılan cihazın kimlik belirteci. Aynı kişinin yeniden bağlanabilmesini sağlar.</li>
+<li><b>bi_key</b>: yedek hattı şifreleyen oda anahtarı (yalnızca oda sahibinde).</li>
+<li><b>bi_room2</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
 <li><b>bi_lock</b>: oda kilitliyken oda sahibinin cihazında oda kodu ve odaya alınmış cihazların kimlik belirteçleri. Kilit açılınca silinir.</li>
  <li><b>bi_ban</b>: oda sahibinin cihazında, odadan atılan kişilerin kimlik belirteci ve engel bitiş zamanı (en çok 30 dakika).</li>
 <li><b>bi_name, bi_name_skip</b>: girdiğin ad ve ad sorusunu geçtiğine dair işaret.</li>
@@ -2785,14 +2834,14 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
 })();
 </script>
 <script>
-(()=>{const D={"Sunar": "präsentiert", "Mini oyun": "Minispiel", "Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.": "Sende keine obszönen, nackten, gewalttätigen oder verstörenden Fotos. Teile nur angemessene Bilder.", "Vazgeç": "Abbrechen", "Anladım, seç": "Verstanden, auswählen", "Uygun": "Angemessen", "İptal": "Abbrechen", "Gönder": "Senden", "Site rengi": "Seitenfarbe", "İstediğin rengi seç": "Wähle deine Farbe", "Kırmızıya dön": "Zurück zu Rot", "Tamam": "OK", "Hoş geldin! 🎉": "Willkommen! 🎉", "Birlikte İzle": "Zusammen schauen", "hazırlanıyor...": "wird vorbereitet...", "hava durumu...": "Wetter...", "Toplam ziyaret sayısı": "Besuche insgesamt", "Site rengini değiştir": "Seitenfarbe ändern", "Davet linkini kopyala": "Einladungslink kopieren", "Eski linki iptal eder ve bağlı kişiyi çıkarır": "Macht den alten Link ungültig und entfernt die verbundene Person", "Yeni link": "Neuer Link", "Tekrar bağlan": "Neu verbinden", "Video linkini yapıştır (YouTube, Google Drive, .mp4)": "Videolink einfügen (YouTube, Google Drive, .mp4)", "Oynat": "Abspielen", "Bir YouTube linki yapıştır": "Füge einen YouTube-Link ein", "Hep birlikte aynı anda izlersiniz": "Ihr schaut alle gleichzeitig", "Ses açık": "Ton an", "Ses kapalı": "Ton aus", "Tam ekran": "Vollbild", "Eşitle": "Abgleichen", "Videoyu oynat veya durdur": "Video abspielen oder anhalten", "Oynat / Durdur": "Start / Stopp", "Kilitliyken Yeni link düğmesi çalışmaz": "Bei Sperre funktioniert „Neuer Link“ nicht", "Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri gönderebilirsin; kurucu 3 dakika içinde cevap vermezse öneriler için oylama açılır.": "Das Video läuft gemeinsam mit dem Gastgeber. Es startet stumm; tippe im Video auf die Taste für den Ton. Du kannst Links vorschlagen; antwortet der Gastgeber nicht innerhalb von 3 Minuten, beginnt eine Abstimmung.", "Arkadaşın linke tıklayınca yazışabilirsiniz.": "Sobald dein Freund auf den Link klickt, könnt ihr chatten.", "Yanıtı iptal et": "Antwort abbrechen", "Mesaj yaz...": "Nachricht schreiben...", "Şikâyet bildir": "Problem melden", "Yasal metinler": "Rechtliches", "KVKK Aydınlatma": "Datenschutzhinweis (KVKK)", "KVKK Aydınlatma Metni": "Datenschutzhinweis (KVKK)", "Gizlilik": "Datenschutz", "Çerezler": "Cookies", "Kullanım Koşulları": "Nutzungsbedingungen", "Tercihlerim": "Einstellungen", "Yönetici kodu": "Admin-Code", "kod": "Code", "Gir": "Los", "opancial & midlake'in emekleriyle hazırlanmıştır.": "Mit viel Mühe erstellt von opancial & midlake.", "Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika boyunca bu odaya giremez.": "Du kannst diese Person stummschalten oder entfernen. Entfernte können 30 Minuten nicht zurück.", "Adın ve emojin": "Dein Name und Emoji", "Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişilere gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.": "Du brauchst kein Konto. Dein Name erscheint im Chat und in Spielen, nur für die anderen im Raum, und wird auf deinem Gerät gespeichert. Ohne Namen heißt du „Gastgeber“ oder „Zuschauer“.", "Adın veya takma adın": "Dein Name oder Spitzname", "Emoji seç": "Emoji wählen", "Şimdi değil": "Nicht jetzt", "Kaydet": "Speichern", "Konum izni (açık rıza)": "Standortfreigabe (ausdrückliche Einwilligung)", "Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman": "Für Wetter und Regeneffekt wird dein ungefährer Standort (ca. 1 km) an den Wetterdienst Open-Meteo gesendet. Wir speichern ihn nicht. Ohne Erlaubnis fehlt nur das Wetter. Du kannst sie jederzeit unter", "bölümünden geri alabilirsin.": "widerrufen.", "Açık rıza metnini oku": "Einwilligungstext lesen", "İzin veriyorum": "Ich erlaube es", "Bilgilendirme": "Hinweis", "Birlikte İzle’yi kullanarak": "Mit der Nutzung dieser Seite akzeptierst du die", "’nı kabul etmiş olursun. Mesajların ve fotoğrafların bizim sunucumuzda saklanmaz; bağlantının kurulması için üçüncü taraf teknik servisler kullanılır (ayrıntılar:": ". Nachrichten und Fotos werden nicht auf unserem Server gespeichert; für die Verbindung werden Dienste Dritter genutzt (Details:", "). Reklam veya takip çerezi yoktur, konumun yalnızca sen izin verirsen kullanılır.": "). Keine Werbe- oder Tracking-Cookies; dein Standort wird nur mit Erlaubnis genutzt.", "Çerez Politikası": "Cookie-Richtlinie", "Metinleri oku": "Texte lesen", "Kabul ediyorum": "Ich akzeptiere", "düzenlendi": "bearbeitet", "Mesajı düzenliyorsun": "Du bearbeitest die Nachricht", "Düzenle": "Bearbeiten", "bağlantı kurulamadı": "Verbindung fehlgeschlagen", "oda hazırlanıyor, eski oturum temizleniyor...": "Raum wird vorbereitet...", "sunucuya ulaşılamadı, tekrar deneniyor...": "Server nicht erreichbar, neuer Versuch...", "bağlanıyor...": "verbinde...", "oda bulunamadı": "Raum nicht gefunden", "bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)": "Verbindungsbibliothek nicht geladen (Internet oder Werbeblocker?)", "Kopyalandı": "Kopiert", "Tekrar dene": "Erneut versuchen", "Bir video önerdi 🎬": "Hat ein Video vorgeschlagen 🎬", "Kabul et": "Annehmen", "Reddet": "Ablehnen", "bağlı": "verbunden", "oda kilitli, kurucu açınca girilecek": "Raum gesperrt, warte auf den Gastgeber", "oda dolu görünüyor, tekrar deneniyor...": "Raum scheint voll, neuer Versuch...", "oda dolu": "Raum voll", "yeniden bağlanılıyor...": "verbinde neu...", "hava alınamadı": "Wetter nicht verfügbar", "konum desteklenmiyor": "Standort nicht unterstützt", "Hava için konum izni ver": "Standort fürs Wetter freigeben", "Video durunca veya bitince oylama açılacak.": "Die Abstimmung startet, wenn das Video pausiert oder endet.", "Bu odadan çıkarıldın. 30 dakika boyunca tekrar giremezsin.": "Du wurdest entfernt und kannst 30 Minuten nicht zurück.", "odadan çıkarıldın": "aus dem Raum entfernt", "Emin misin? Tekrar dokun": "Sicher? Nochmal tippen", "Sil": "Löschen", "Uyandırmak için dokun": "Zum Aufwecken tippen", "şimdi": "jetzt", "🎬 Yeni videolar yayında! Kanalımıza bir göz at, abone olmayı unutma 🔥": "🎬 Neue Videos sind online! Schau auf unserem Kanal vorbei und abonniere 🔥", "Mini oyunlar": "Minispiele", "Kapat": "Schließen", "Oyunlar": "Spiele", "Kilitle": "Sperren", "Kilitli": "Gesperrt", "(sen)": "(du)", "Boş · bekleniyor": "Frei · wartet", "Kurucu": "Gastgeber", "İzleyici": "Zuschauer"},M=new WeakMap();let de=false;
-const F=[["Kurucuya bağlı değilsin. Bağlanınca tekrar dene.", "Nicht mit dem Gastgeber verbunden. Versuche es danach erneut."], ["Kurucu videoyu başlatır", "Der Gastgeber startet das Video"], ["Link yapıştırıp video önerebilirsin", "Du kannst per Link ein Video vorschlagen"], ["Kurucu seni sessize aldı: mesajların ve önerilerin gösterilmiyor", "Der Gastgeber hat dich stummgeschaltet"], ["Kurucu seni sessizden çıkardı", "Du bist nicht mehr stumm"], ["Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.", "Du wurdest entfernt und kannst 30 Minuten nicht zurück."], ["Kurucu cevap vermezse oylama", "Ohne Antwort des Gastgebers startet die Abstimmung in"], ["sonra açılır.", "."], ["Kurucu cevap vermedi", "Keine Antwort vom Gastgeber"], ["video için oylama başladı", "Videos stehen zur Abstimmung"], ["video önerisi bekliyor", "Videovorschläge warten"], ["Oylama bitti", "Abstimmung beendet"], ["Hangi video açılsın?", "Welches Video?"], ["Video önerisi", "Videovorschlag"], ["Öneri gönderildi", "Vorschlag gesendet"], ["Öneren", "Vorschlag von"], ["Kabul edildi", "Angenommen"], ["Reddedildi", "Abgelehnt"], ["Seçildi", "Gewählt"], ["Seçilmedi", "Nicht gewählt"], ["önerini kabul etti", "hat deinen Vorschlag angenommen"], ["önerini kabul etmedi", "hat deinen Vorschlag abgelehnt"], ["video açtı", "hat ein Video gestartet"], ["Video açıldı", "Video gestartet"], ["Video açılıyor", "Video wird gestartet"], ["Video açılamadı. İnternet veya YouTube engeli olabilir.", "Video nicht abspielbar. Eventuell blockiert."], ["Video oynatılamadı", "Video nicht abspielbar"], ["Video bulunamadı", "Video nicht gefunden"], ["Geçerli bir video linki değil", "Kein gültiger Videolink"], ["Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?", "Der alte Link wird ungültig und alle werden getrennt. Weiter?"], ["Yeni davet linki hazır, eskisi artık çalışmaz.", "Neuer Einladungslink ist bereit."], ["Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...", "Verbindung verloren. Verbinde neu..."], ["Bağlantı kurulamadı", "Verbindung fehlgeschlagen"], ["Bağlantı hatası", "Verbindungsfehler"], ["Bağlantı yok", "Keine Verbindung"], ["Bağlı değilsin", "Nicht verbunden"], ["izleyici bekleniyor", "warte auf Zuschauer"], ["bekleniyor", "wird erwartet"], ["ayrıldı. Geri gelince otomatik bağlanacak.", "ist gegangen."], ["bağlandı", "verbunden"], ["kişi", "Personen"], ["oda aranıyor", "suche Raum"], ["Kilitlendi", "Gesperrt"], ["Kilit açıldı", "Entsperrt"], ["sessize alındı", "stummgeschaltet"], ["sessizden çıkarıldı", "nicht mehr stumm"], ["odadan atıldı", "wurde entfernt"], ["Sessizden çıkar", "Stumm aufheben"], ["Mesaj ve önerilerini sessize al", "Stummschalten"], ["Emin misin? Evet, odadan at", "Sicher? Ja, entfernen"], ["Odadan at", "Entfernen"], ["Bu kişi yönetici, atılamaz.", "Admins können nicht entfernt werden."], ["Yönetici modu açık", "Admin-Modus aktiv"], ["yönetici kodunu girdi: yönetici oldu", "ist jetzt Admin"], ["Kontrol ediliyor", "Wird geprüft"], ["Kod yanlış.", "Falscher Code."], ["yönetici", "Admin"], ["Uygunsuz bir mesaj gizlendi", "Unpassende Nachricht ausgeblendet"], ["Dini, siyasi veya ırkçı kötü yorumlara izin verilmiyor", "Beleidigungen zu Religion, Politik oder Herkunft sind verboten"], ["Fotoğraf hazırlanamadı", "Foto konnte nicht vorbereitet werden"], ["Fotoğraf gönderilemedi", "Foto nicht gesendet"], ["Görmek için dokun", "Zum Ansehen tippen"], ["Yanıtla…", "Antworten…"], ["Yanıtla", "Antworten"], ["Tepki ver", "Reagieren"], ["Gönderildi", "Gesendet"], ["Hoş geldin", "Willkommen"], ["Boş", "Leer"], ["sen", "du"], ["Güneşli", "Sonnig"], ["Parçalı bulutlu", "Teils bewölkt"], ["Bulutlu", "Bewölkt"], ["Sisli", "Neblig"], ["Çiseleme", "Niesel"], ["Yağmurlu", "Regen"], ["Karlı", "Schnee"], ["Gök gürültülü", "Gewitter"], ["Mutlu yıllar!", "Frohes neues Jahr!"], ["Gece denizinde yıldız topla", "Sterne auf dem Nachtmeer sammeln"], ["İlk 10 golü atan kazanır", "10 Tore gewinnen"], ["kişiye kadar", "Personen maximal"], ["45 saniyede en çok sayıyı at", "Möglichst viele Körbe in 45 Sekunden"], ["Güzel el & ayakları pırıl pırıl yap", "Hände und Füße pflegen"], ["Temaya göre giydir, defile yap, arkadaşların puanlasın", "Anziehen, laufen, bewerten lassen"], ["Boruların arasından geç", "Flieg zwischen den Rohren"], ["Gece yollarında drift at, çarpma", "Nachts driften ohne Crash"], ["4 kişilik taş oyunu", "Steinspiel für 4"], ["2 kişilik kart oyunu", "Kartenspiel für 2"], ["vale ve eşleşen kartla yığını topla", "Bube oder gleiche Karte holt den Stapel"], ["oyunda değil", "nicht im Spiel"], ["oyunda · katıl!", "spielt · mach mit!"], ["Kafa Topu", "Kopfball"], ["Basketbol", "Basketball"], ["Sivilce Temizliği", "Pickel entfernen"], ["Rapunzel Defilesi", "Rapunzel-Modenschau"], ["Uçan Kuş", "Flappy Bird"], ["Pişti", "Pischti"], ["Başlamak için dokun", "Zum Starten tippen"], ["Tekrar için dokun", "Für neue Runde tippen"], ["Süre bitti!", "Zeit um!"], ["Bitti! Skor:", "Ende! Punkte:"], ["Kaçtı", "Daneben"], ["Sayı!", "Korb!"], ["sayı", "Punkte"], ["en iyi", "Rekord"], ["kazandı!", "gewinnt!"], ["GOL!", "TOR!"], ["Bilgisayara karşı oynuyorsun, biri oyuna girince otomatik katılır.", "Du spielst gegen den Computer."], ["ile birlikte oynuyorsunuz.", "spielt mit."], ["ile oynuyorsunuz.", "spielt mit."], ["Ok tuşları + Boşluk veya ekran düğmeleri. İlk 10 gol kazanır.", "Pfeiltasten + Leertaste oder Tasten. 10 Tore gewinnen."], ["Kırmızı takım:", "Rotes Team:"], ["mavi takım:", "blaues Team:"], ["Kurucu + 3. kişi", "Gastgeber + 3. Person"], ["2. ve 4. kişi.", "2. und 4. Person."], ["Bilgisayar", "Computer"], ["Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.", "Zum Fliegen tippen oder Leertaste drücken."], ["Ok tuşlarını, düğmeleri veya ekranın solunu/sağını basılı tutarak dön. Bariyerlere ve dubalara çarpma; drift ek puan verir.", "Zum Lenken Pfeile, Tasten oder Bildschirmseite halten. Drift gibt Extrapunkte."], ["Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.", "Wischen oder Pfeiltasten. Sterne sammeln, Blitze meiden. 3 Leben."], ["Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. Hepiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.", "Zurückziehen und loslassen. Die meisten Punkte in 45 Sekunden gewinnen."], ["Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.", "Pickel antippen. Gelbe brauchen zwei Tipps."], ["Yeni tur (yeni oje)", "Neue Runde (neuer Lack)"], ["Yeni tur (yeni tema)", "Neue Runde (neues Thema)"], ["Eller", "Hände"], ["Ayaklar", "Füße"], ["El", "Hand"], ["Ayak", "Fuß"], ["Oje", "Nagellack"], ["pırıl pırıl!", "blitzblank!"], ["yeni rekor", "neuer Rekord"], ["Kalan:", "Übrig:"], ["sn", "Sek."], ["Masa hazırlanıyor…", "Tisch wird vorbereitet…"], ["Masada:", "Am Tisch:"], ["Arkadaşların bu oyunu açarsa aynı masaya oturur.", "Freunde, die das Spiel öffnen, sitzen mit am Tisch."], ["Başla", "Start"], ["Yeni oyun", "Neues Spiel"], ["Taşları seri veya gruba diz, son taşı atıp bitir.", "Lege Reihen oder Gruppen und wirf den letzten Stein ab."], ["Ortadaki üst kartla aynı sayıyı veya valeyi atınca yığını alırsın. Tek kartı eşleştirirsen pişti!", "Gleicher Wert oder Bube holt den Stapel. Eine einzelne Karte zu treffen ist Pischti!"], ["Masa 2 kişiliktir, rakip yoksa bilgisayar oynar.", "Für 2, sonst spielt der Computer."], ["Sıra sende: desteden çek veya atılan taşı al.", "Du bist dran: ziehen oder nehmen."], ["Sıra sende", "Du bist dran"], ["Bir taş at.", "Wirf einen Stein ab."], ["Desteden çek", "Vom Stapel ziehen"], ["Atılanı al", "Abgelegten nehmen"], ["alınabilir", "nehmbar"], ["Bitirebilirsin! Yeşil çerçeveli taşlardan birini at.", "Du kannst beenden! Wirf einen grün markierten Stein."], ["Bu oyunu izliyorsun. Bitince yeni oyuna katılabilirsin.", "Du schaust zu und kannst danach mitspielen."], ["Dağıtım bitti.", "Ausgeteilt."], ["başlıyor.", "beginnt."], ["oynuyor…", "ist am Zug…"], ["bitirdi!", "hat beendet!"], ["Deste bitti, oyun berabere.", "Stapel leer, unentschieden."], ["Kartlar dağıtıldı.", "Karten ausgeteilt."], ["yeni dağıtım", "neu ausgeteilt"], ["yığını aldı", "nimmt den Stapel"], ["kart attı", "legt eine Karte"], ["PİŞTİ yaptı!", "macht PISCHTI!"], ["VALE", "BUBEN-"], ["Berabere!", "Unentschieden!"], ["Gösterge", "Anzeiger"], ["Okey:", "Okey:"], ["Deste:", "Stapel:"], ["Yığın:", "Ablage:"], ["aldığı", "erbeutet"], ["toplam", "gesamt"], ["taş", "Steine"], ["kart", "Karten"], ["puan", "Punkte"], ["pişti", "Pischti"], ["çoğunluk", "Mehrheit"], ["Kırmızı", "Rot"], ["Sarı", "Gelb"], ["Mavi", "Blau"], ["Siyah", "Schwarz"], ["Renk", "Farbe"], ["Sayı", "Zahl"], ["At", "Abwerfen"], ["Balo Gecesi", "Ballnacht"], ["Orman Prensesi", "Waldprinzessin"], ["Kule Partisi", "Turmparty"], ["Fener Festivali", "Laternenfest"], ["Peri Masalı", "Märchen"], ["Renk Cümbüşü", "Farbenrausch"], ["Kraliyet Defilesi", "Königliche Schau"], ["Gül Bahçesi", "Rosengarten"], ["Gece Yarısı Şıklığı", "Mitternachtseleganz"], ["Pembe Rüya", "Rosa Traum"], ["Tema:", "Thema:"], ["Herkes Rapunzel’ini verilen temaya göre giydirir, sonra defile başlar ve arkadaşların 1–5 ⭐ puan verir. En yüksek puanı alan defilenin yıldızı olur.", "Alle kleiden Rapunzel passend zum Thema, dann wird mit 1–5 ⭐ bewertet."], ["En fazla 4 kişi katılır; bilgisayar oyuncu yoktur, kaç kişi katılırsa o kadar kişi defile yapar. Beklerken Rapunzel’ini hazırlayabilirsin.", "Maximal 4 Personen, ohne Computer."], ["Üstteki sekmelerden saç, elbise, taç, küpe, kolye ve daha fazlasını seç; her biri için tüm renkler ve 🎨 ile istediğin rengi kullanabilirsin. Seçimlerin cihazında kayıtlı kalır.", "Wähle oben Haare, Kleid, Schmuck und Farben. Die Auswahl wird gespeichert."], ["Tur devam ediyor; bitince yeni tura katılabilirsin.", "Die Runde läuft; danach kannst du mitmachen."], ["Hazırsın! Diğerleri bekleniyor…", "Fertig! Warte auf die anderen…"], ["Rapunzel’ini temaya göre giydir, bitince “Hazırım”a bas.", "Kleide Rapunzel zum Thema und tippe auf „Fertig“."], ["Düzenlemeye dön", "Weiter bearbeiten"], ["Hazırım", "Fertig"], ["hazır", "fertig"], ["giyiniyor", "zieht sich an"], ["Puan ver:", "Bewerte:"], ["Şu an sahne senin!", "Deine Bühne!"], ["Tek kişilik defile: arkadaşların katılınca puanlama olur.", "Bewertet wird, sobald Freunde mitmachen."], ["Defileyi izliyorsun", "Du schaust zu"], ["defilenin yıldızı!", "ist der Star der Schau!"], ["Bu turda kimse puan vermedi.", "Niemand hat bewertet."], ["Defile tamamlandı!", "Schau beendet!"], ["yıldız", "Sterne"], ["oy", "Stimmen"], ["Saç bandı", "Haarreif"], ["Saç", "Haare"], ["Çiçek tacı", "Blumenkranz"], ["Çiçek", "Blume"], ["Ten", "Haut"], ["Göz", "Augen"], ["Ruj", "Lippen"], ["Elbise", "Kleid"], ["Süs", "Deko"], ["Ayakkabı", "Schuhe"], ["Prenses tacı", "Prinzessinnenkrone"], ["Taç", "Krone"], ["Küpe", "Ohrringe"], ["Kolye", "Kette"], ["Uzun eldiven", "Lange Handschuhe"], ["Bilezik", "Armband"], ["Elde", "In der Hand"], ["Sırt", "Rücken"], ["Mekan", "Ort"], ["Rapunzel örgüsü", "Rapunzelzopf"], ["Dalgalı açık", "Offen gewellt"], ["Yüksek at kuyruğu", "Hoher Pferdeschwanz"], ["İki örgü", "Zwei Zöpfe"], ["Papatya", "Margerite"], ["Yıldız çiçeği", "Sternblume"], ["Yok", "Keine"], ["Balo", "Ball"], ["Mini", "Mini"], ["Deniz kızı", "Meerjungfrau"], ["Tül tutu", "Tüllrock"], ["Macera", "Abenteuer"], ["Kemer", "Gürtel"], ["Fiyonk", "Schleife"], ["Benekler", "Punkte"], ["Korse bağı", "Korsettschnürung"], ["Çıplak ayak", "Barfuß"], ["Babet", "Ballerinas"], ["Topuklu", "Absätze"], ["Bot", "Stiefel"], ["Kelebek toka", "Schmetterlingsspange"], ["İnci", "Perlen"], ["Halka", "Creolen"], ["Yıldız", "Stern"], ["Kalp", "Herz"], ["Elmas", "Diamant"], ["Boncuk", "Perlenband"], ["Tava", "Pfanne"], ["Sihirli asa", "Zauberstab"], ["Fener", "Laterne"], ["Gül", "Rose"], ["Pelerin", "Umhang"], ["Peri kanadı", "Feenflügel"], ["Kelebek kanadı", "Falterflügel"], ["Kule", "Turm"], ["Orman", "Wald"], ["Saray", "Schloss"], ["Fener gecesi", "Laternennacht"], ["Gül bahçesi", "Rosengarten"], ["Düz", "Einfarbig"], ["Rastgele", "Zufall"], ["Rapunzel’e dön", "Zurücksetzen"]].sort((a,b)=>b[0].length-a[0].length).map(([a,b])=>[a,new RegExp((/^[\p{L}\d]/u.test(a)?'(?<![\\p{L}])':'')+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\p{L}$/u.test(a)?'(?![\\p{L}])':''),'gu'),b]),C=new Map();
+(()=>{const D={"🛡️ Yönetici yap":"🛡️ Zum Admin machen","🛡️ Yöneticiliği kaldır":"🛡️ Admin-Rechte entziehen","Sunar": "präsentiert", "Mini oyun": "Minispiel", "Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.": "Sende keine obszönen, nackten, gewalttätigen oder verstörenden Fotos. Teile nur angemessene Bilder.", "Vazgeç": "Abbrechen", "Anladım, seç": "Verstanden, auswählen", "Uygun": "Angemessen", "İptal": "Abbrechen", "Gönder": "Senden", "Site rengi": "Seitenfarbe", "İstediğin rengi seç": "Wähle deine Farbe", "Kırmızıya dön": "Zurück zu Rot", "Tamam": "OK", "Hoş geldin! 🎉": "Willkommen! 🎉", "Birlikte İzle": "Zusammen schauen", "hazırlanıyor...": "wird vorbereitet...", "hava durumu...": "Wetter...", "Toplam ziyaret sayısı": "Besuche insgesamt", "Site rengini değiştir": "Seitenfarbe ändern", "Davet linkini kopyala": "Einladungslink kopieren", "Eski linki iptal eder ve bağlı kişiyi çıkarır": "Macht den alten Link ungültig und entfernt die verbundene Person", "Yeni link": "Neuer Link", "Tekrar bağlan": "Neu verbinden", "Video linkini yapıştır (YouTube, Google Drive, .mp4)": "Videolink einfügen (YouTube, Google Drive, .mp4)", "Oynat": "Abspielen", "Bir YouTube linki yapıştır": "Füge einen YouTube-Link ein", "Hep birlikte aynı anda izlersiniz": "Ihr schaut alle gleichzeitig", "Ses açık": "Ton an", "Ses kapalı": "Ton aus", "Tam ekran": "Vollbild", "Eşitle": "Abgleichen", "Videoyu oynat veya durdur": "Video abspielen oder anhalten", "Oynat / Durdur": "Start / Stopp", "Kilitliyken Yeni link düğmesi çalışmaz": "Bei Sperre funktioniert „Neuer Link“ nicht", "Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri gönderebilirsin; kurucu 3 dakika içinde cevap vermezse öneriler için oylama açılır.": "Das Video läuft gemeinsam mit dem Gastgeber. Es startet stumm; tippe im Video auf die Taste für den Ton. Du kannst Links vorschlagen; antwortet der Gastgeber nicht innerhalb von 3 Minuten, beginnt eine Abstimmung.", "Arkadaşın linke tıklayınca yazışabilirsiniz.": "Sobald dein Freund auf den Link klickt, könnt ihr chatten.", "Yanıtı iptal et": "Antwort abbrechen", "Mesaj yaz...": "Nachricht schreiben...", "Şikâyet bildir": "Problem melden", "Yasal metinler": "Rechtliches", "KVKK Aydınlatma": "Datenschutzhinweis (KVKK)", "KVKK Aydınlatma Metni": "Datenschutzhinweis (KVKK)", "Gizlilik": "Datenschutz", "Çerezler": "Cookies", "Kullanım Koşulları": "Nutzungsbedingungen", "Tercihlerim": "Einstellungen", "Yönetici kodu": "Admin-Code", "kod": "Code", "Gir": "Los", "opancial & midlake'in emekleriyle hazırlanmıştır.": "Mit viel Mühe erstellt von opancial & midlake.", "Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika boyunca bu odaya giremez.": "Du kannst diese Person stummschalten oder entfernen. Entfernte können 30 Minuten nicht zurück.", "Adın ve emojin": "Dein Name und Emoji", "Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişilere gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.": "Du brauchst kein Konto. Dein Name erscheint im Chat und in Spielen, nur für die anderen im Raum, und wird auf deinem Gerät gespeichert. Ohne Namen heißt du „Gastgeber“ oder „Zuschauer“.", "Adın veya takma adın": "Dein Name oder Spitzname", "Emoji seç": "Emoji wählen", "Şimdi değil": "Nicht jetzt", "Kaydet": "Speichern", "Konum izni (açık rıza)": "Standortfreigabe (ausdrückliche Einwilligung)", "Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman": "Für Wetter und Regeneffekt wird dein ungefährer Standort (ca. 1 km) an den Wetterdienst Open-Meteo gesendet. Wir speichern ihn nicht. Ohne Erlaubnis fehlt nur das Wetter. Du kannst sie jederzeit unter", "bölümünden geri alabilirsin.": "widerrufen.", "Açık rıza metnini oku": "Einwilligungstext lesen", "İzin veriyorum": "Ich erlaube es", "Bilgilendirme": "Hinweis", "Birlikte İzle’yi kullanarak": "Mit der Nutzung dieser Seite akzeptierst du die", "’nı kabul etmiş olursun. Mesajların ve fotoğrafların bizim sunucumuzda saklanmaz; bağlantının kurulması için üçüncü taraf teknik servisler kullanılır (ayrıntılar:": ". Nachrichten und Fotos werden nicht auf unserem Server gespeichert; für die Verbindung werden Dienste Dritter genutzt (Details:", "). Reklam veya takip çerezi yoktur, konumun yalnızca sen izin verirsen kullanılır.": "). Keine Werbe- oder Tracking-Cookies; dein Standort wird nur mit Erlaubnis genutzt.", "Çerez Politikası": "Cookie-Richtlinie", "Metinleri oku": "Texte lesen", "Kabul ediyorum": "Ich akzeptiere", "düzenlendi": "bearbeitet", "Mesajı düzenliyorsun": "Du bearbeitest die Nachricht", "Düzenle": "Bearbeiten", "bağlantı kurulamadı": "Verbindung fehlgeschlagen", "oda hazırlanıyor, eski oturum temizleniyor...": "Raum wird vorbereitet...", "sunucuya ulaşılamadı, tekrar deneniyor...": "Server nicht erreichbar, neuer Versuch...", "bağlanıyor...": "verbinde...", "oda bulunamadı": "Raum nicht gefunden", "bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)": "Verbindungsbibliothek nicht geladen (Internet oder Werbeblocker?)", "Kopyalandı": "Kopiert", "Tekrar dene": "Erneut versuchen", "Bir video önerdi 🎬": "Hat ein Video vorgeschlagen 🎬", "Kabul et": "Annehmen", "Reddet": "Ablehnen", "bağlı": "verbunden", "oda kilitli, kurucu açınca girilecek": "Raum gesperrt, warte auf den Gastgeber", "oda dolu görünüyor, tekrar deneniyor...": "Raum scheint voll, neuer Versuch...", "oda dolu": "Raum voll", "yeniden bağlanılıyor...": "verbinde neu...", "hava alınamadı": "Wetter nicht verfügbar", "konum desteklenmiyor": "Standort nicht unterstützt", "Hava için konum izni ver": "Standort fürs Wetter freigeben", "Video durunca veya bitince oylama açılacak.": "Die Abstimmung startet, wenn das Video pausiert oder endet.", "Bu odadan çıkarıldın. 30 dakika boyunca tekrar giremezsin.": "Du wurdest entfernt und kannst 30 Minuten nicht zurück.", "odadan çıkarıldın": "aus dem Raum entfernt", "Emin misin? Tekrar dokun": "Sicher? Nochmal tippen", "Sil": "Löschen", "Uyandırmak için dokun": "Zum Aufwecken tippen", "şimdi": "jetzt", "🎬 Yeni videolar yayında! Kanalımıza bir göz at, abone olmayı unutma 🔥": "🎬 Neue Videos sind online! Schau auf unserem Kanal vorbei und abonniere 🔥", "Mini oyunlar": "Minispiele", "Kapat": "Schließen", "Oyunlar": "Spiele", "Kilitle": "Sperren", "Kilitli": "Gesperrt", "(sen)": "(du)", "Boş · bekleniyor": "Frei · wartet", "Kurucu": "Gastgeber", "İzleyici": "Zuschauer"},M=new WeakMap();let de=false;
+const F=[["yedek hat","Ersatzverbindung"],["Atılan kişi 30 dakika giremez, oda da kilitlenir.", "Die entfernte Person kann 30 Minuten nicht zurück, und der Raum wird gesperrt."],["Bu kişiyi sessize alabilir veya odadan atabilirsin.", "Du kannst diese Person stummschalten oder entfernen."],["Video sunucusu:", "Videoserver:"],["Bu sunucu izleyen herkesin IP adresini görebilir. Devam edilsin mi?", "Dieser Server kann die IP-Adressen aller Zuschauer sehen. Fortfahren?"],["Oda kilitlendi; yeni kişi almak için kilidi aç.", "Der Raum wurde gesperrt. Entsperre ihn, um neue Personen hereinzulassen."],["Bu davet linki eski veya eksik. Kurucudan yeni link iste.", "Dieser Einladungslink ist veraltet oder unvollständig. Bitte den Gastgeber um einen neuen."],["güvenli anahtar oluşturulamadı (https gerekli)", "Sicherer Schlüssel konnte nicht erstellt werden (HTTPS erforderlich)"],["artık yönetici değil", "ist kein Admin mehr"],["yönetici oldu", "ist jetzt Admin"],["Kurucuya bağlı değilsin. Bağlanınca tekrar dene.", "Nicht mit dem Gastgeber verbunden. Versuche es danach erneut."], ["Kurucu videoyu başlatır", "Der Gastgeber startet das Video"], ["Link yapıştırıp video önerebilirsin", "Du kannst per Link ein Video vorschlagen"], ["Kurucu seni sessize aldı: mesajların ve önerilerin gösterilmiyor", "Der Gastgeber hat dich stummgeschaltet"], ["Kurucu seni sessizden çıkardı", "Du bist nicht mehr stumm"], ["Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.", "Du wurdest entfernt und kannst 30 Minuten nicht zurück."], ["Kurucu cevap vermezse oylama", "Ohne Antwort des Gastgebers startet die Abstimmung in"], ["sonra açılır.", "."], ["Kurucu cevap vermedi", "Keine Antwort vom Gastgeber"], ["video için oylama başladı", "Videos stehen zur Abstimmung"], ["video önerisi bekliyor", "Videovorschläge warten"], ["Oylama bitti", "Abstimmung beendet"], ["Hangi video açılsın?", "Welches Video?"], ["Video önerisi", "Videovorschlag"], ["Öneri gönderildi", "Vorschlag gesendet"], ["Öneren", "Vorschlag von"], ["Kabul edildi", "Angenommen"], ["Reddedildi", "Abgelehnt"], ["Seçildi", "Gewählt"], ["Seçilmedi", "Nicht gewählt"], ["önerini kabul etti", "hat deinen Vorschlag angenommen"], ["önerini kabul etmedi", "hat deinen Vorschlag abgelehnt"], ["video açtı", "hat ein Video gestartet"], ["Video açıldı", "Video gestartet"], ["Video açılıyor", "Video wird gestartet"], ["Video açılamadı. İnternet veya YouTube engeli olabilir.", "Video nicht abspielbar. Eventuell blockiert."], ["Video oynatılamadı", "Video nicht abspielbar"], ["Video bulunamadı", "Video nicht gefunden"], ["Geçerli bir video linki değil", "Kein gültiger Videolink"], ["Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?", "Der alte Link wird ungültig und alle werden getrennt. Weiter?"], ["Yeni davet linki hazır, eskisi artık çalışmaz.", "Neuer Einladungslink ist bereit."], ["Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...", "Verbindung verloren. Verbinde neu..."], ["Bağlantı kurulamadı", "Verbindung fehlgeschlagen"], ["Bağlantı hatası", "Verbindungsfehler"], ["Bağlantı yok", "Keine Verbindung"], ["Bağlı değilsin", "Nicht verbunden"], ["izleyici bekleniyor", "warte auf Zuschauer"], ["bekleniyor", "wird erwartet"], ["ayrıldı. Geri gelince otomatik bağlanacak.", "ist gegangen."], ["bağlandı", "verbunden"], ["kişi", "Personen"], ["oda aranıyor", "suche Raum"], ["Kilitlendi", "Gesperrt"], ["Kilit açıldı", "Entsperrt"], ["sessize alındı", "stummgeschaltet"], ["sessizden çıkarıldı", "nicht mehr stumm"], ["odadan atıldı", "wurde entfernt"], ["Sessizden çıkar", "Stumm aufheben"], ["Mesaj ve önerilerini sessize al", "Stummschalten"], ["Emin misin? Evet, odadan at", "Sicher? Ja, entfernen"], ["Odadan at", "Entfernen"], ["Bu kişi yönetici, atılamaz.", "Admins können nicht entfernt werden."], ["Yönetici modu açık", "Admin-Modus aktiv"], ["yönetici kodunu girdi: yönetici oldu", "ist jetzt Admin"], ["Kontrol ediliyor", "Wird geprüft"], ["Kod yanlış.", "Falscher Code."], ["yönetici", "Admin"], ["Uygunsuz bir mesaj gizlendi", "Unpassende Nachricht ausgeblendet"], ["Dini, siyasi veya ırkçı kötü yorumlara izin verilmiyor", "Beleidigungen zu Religion, Politik oder Herkunft sind verboten"], ["Fotoğraf hazırlanamadı", "Foto konnte nicht vorbereitet werden"], ["Fotoğraf gönderilemedi", "Foto nicht gesendet"], ["Görmek için dokun", "Zum Ansehen tippen"], ["Yanıtla…", "Antworten…"], ["Yanıtla", "Antworten"], ["Tepki ver", "Reagieren"], ["Gönderildi", "Gesendet"], ["Hoş geldin", "Willkommen"], ["Boş", "Leer"], ["sen", "du"], ["Güneşli", "Sonnig"], ["Parçalı bulutlu", "Teils bewölkt"], ["Bulutlu", "Bewölkt"], ["Sisli", "Neblig"], ["Çiseleme", "Niesel"], ["Yağmurlu", "Regen"], ["Karlı", "Schnee"], ["Gök gürültülü", "Gewitter"], ["Mutlu yıllar!", "Frohes neues Jahr!"], ["Gece denizinde yıldız topla", "Sterne auf dem Nachtmeer sammeln"], ["İlk 10 golü atan kazanır", "10 Tore gewinnen"], ["kişiye kadar", "Personen maximal"], ["45 saniyede en çok sayıyı at", "Möglichst viele Körbe in 45 Sekunden"], ["Güzel el & ayakları pırıl pırıl yap", "Hände und Füße pflegen"], ["Temaya göre giydir, defile yap, arkadaşların puanlasın", "Anziehen, laufen, bewerten lassen"], ["Boruların arasından geç", "Flieg zwischen den Rohren"], ["Gece yollarında drift at, çarpma", "Nachts driften ohne Crash"], ["4 kişilik taş oyunu", "Steinspiel für 4"], ["2 kişilik kart oyunu", "Kartenspiel für 2"], ["vale ve eşleşen kartla yığını topla", "Bube oder gleiche Karte holt den Stapel"], ["oyunda değil", "nicht im Spiel"], ["oyunda · katıl!", "spielt · mach mit!"], ["Kafa Topu", "Kopfball"], ["Basketbol", "Basketball"], ["Sivilce Temizliği", "Pickel entfernen"], ["Rapunzel Defilesi", "Rapunzel-Modenschau"], ["Uçan Kuş", "Flappy Bird"], ["Pişti", "Pischti"], ["Başlamak için dokun", "Zum Starten tippen"], ["Tekrar için dokun", "Für neue Runde tippen"], ["Süre bitti!", "Zeit um!"], ["Bitti! Skor:", "Ende! Punkte:"], ["Kaçtı", "Daneben"], ["Sayı!", "Korb!"], ["sayı", "Punkte"], ["en iyi", "Rekord"], ["kazandı!", "gewinnt!"], ["GOL!", "TOR!"], ["Bilgisayara karşı oynuyorsun, biri oyuna girince otomatik katılır.", "Du spielst gegen den Computer."], ["ile birlikte oynuyorsunuz.", "spielt mit."], ["ile oynuyorsunuz.", "spielt mit."], ["Ok tuşları + Boşluk veya ekran düğmeleri. İlk 10 gol kazanır.", "Pfeiltasten + Leertaste oder Tasten. 10 Tore gewinnen."], ["Kırmızı takım:", "Rotes Team:"], ["mavi takım:", "blaues Team:"], ["Kurucu + 3. kişi", "Gastgeber + 3. Person"], ["2. ve 4. kişi.", "2. und 4. Person."], ["Bilgisayar", "Computer"], ["Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.", "Zum Fliegen tippen oder Leertaste drücken."], ["Ok tuşlarını, düğmeleri veya ekranın solunu/sağını basılı tutarak dön. Bariyerlere ve dubalara çarpma; drift ek puan verir.", "Zum Lenken Pfeile, Tasten oder Bildschirmseite halten. Drift gibt Extrapunkte."], ["Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.", "Wischen oder Pfeiltasten. Sterne sammeln, Blitze meiden. 3 Leben."], ["Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. Hepiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.", "Zurückziehen und loslassen. Die meisten Punkte in 45 Sekunden gewinnen."], ["Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.", "Pickel antippen. Gelbe brauchen zwei Tipps."], ["Yeni tur (yeni oje)", "Neue Runde (neuer Lack)"], ["Yeni tur (yeni tema)", "Neue Runde (neues Thema)"], ["Eller", "Hände"], ["Ayaklar", "Füße"], ["El", "Hand"], ["Ayak", "Fuß"], ["Oje", "Nagellack"], ["pırıl pırıl!", "blitzblank!"], ["yeni rekor", "neuer Rekord"], ["Kalan:", "Übrig:"], ["sn", "Sek."], ["Masa hazırlanıyor…", "Tisch wird vorbereitet…"], ["Masada:", "Am Tisch:"], ["Arkadaşların bu oyunu açarsa aynı masaya oturur.", "Freunde, die das Spiel öffnen, sitzen mit am Tisch."], ["Başla", "Start"], ["Yeni oyun", "Neues Spiel"], ["Taşları seri veya gruba diz, son taşı atıp bitir.", "Lege Reihen oder Gruppen und wirf den letzten Stein ab."], ["Ortadaki üst kartla aynı sayıyı veya valeyi atınca yığını alırsın. Tek kartı eşleştirirsen pişti!", "Gleicher Wert oder Bube holt den Stapel. Eine einzelne Karte zu treffen ist Pischti!"], ["Masa 2 kişiliktir, rakip yoksa bilgisayar oynar.", "Für 2, sonst spielt der Computer."], ["Sıra sende: desteden çek veya atılan taşı al.", "Du bist dran: ziehen oder nehmen."], ["Sıra sende", "Du bist dran"], ["Bir taş at.", "Wirf einen Stein ab."], ["Desteden çek", "Vom Stapel ziehen"], ["Atılanı al", "Abgelegten nehmen"], ["alınabilir", "nehmbar"], ["Bitirebilirsin! Yeşil çerçeveli taşlardan birini at.", "Du kannst beenden! Wirf einen grün markierten Stein."], ["Bu oyunu izliyorsun. Bitince yeni oyuna katılabilirsin.", "Du schaust zu und kannst danach mitspielen."], ["Dağıtım bitti.", "Ausgeteilt."], ["başlıyor.", "beginnt."], ["oynuyor…", "ist am Zug…"], ["bitirdi!", "hat beendet!"], ["Deste bitti, oyun berabere.", "Stapel leer, unentschieden."], ["Kartlar dağıtıldı.", "Karten ausgeteilt."], ["yeni dağıtım", "neu ausgeteilt"], ["yığını aldı", "nimmt den Stapel"], ["kart attı", "legt eine Karte"], ["PİŞTİ yaptı!", "macht PISCHTI!"], ["VALE", "BUBEN-"], ["Berabere!", "Unentschieden!"], ["Gösterge", "Anzeiger"], ["Okey:", "Okey:"], ["Deste:", "Stapel:"], ["Yığın:", "Ablage:"], ["aldığı", "erbeutet"], ["toplam", "gesamt"], ["taş", "Steine"], ["kart", "Karten"], ["puan", "Punkte"], ["pişti", "Pischti"], ["çoğunluk", "Mehrheit"], ["Kırmızı", "Rot"], ["Sarı", "Gelb"], ["Mavi", "Blau"], ["Siyah", "Schwarz"], ["Renk", "Farbe"], ["Sayı", "Zahl"], ["At", "Abwerfen"], ["Balo Gecesi", "Ballnacht"], ["Orman Prensesi", "Waldprinzessin"], ["Kule Partisi", "Turmparty"], ["Fener Festivali", "Laternenfest"], ["Peri Masalı", "Märchen"], ["Renk Cümbüşü", "Farbenrausch"], ["Kraliyet Defilesi", "Königliche Schau"], ["Gül Bahçesi", "Rosengarten"], ["Gece Yarısı Şıklığı", "Mitternachtseleganz"], ["Pembe Rüya", "Rosa Traum"], ["Tema:", "Thema:"], ["Herkes Rapunzel’ini verilen temaya göre giydirir, sonra defile başlar ve arkadaşların 1–5 ⭐ puan verir. En yüksek puanı alan defilenin yıldızı olur.", "Alle kleiden Rapunzel passend zum Thema, dann wird mit 1–5 ⭐ bewertet."], ["En fazla 4 kişi katılır; bilgisayar oyuncu yoktur, kaç kişi katılırsa o kadar kişi defile yapar. Beklerken Rapunzel’ini hazırlayabilirsin.", "Maximal 4 Personen, ohne Computer."], ["Üstteki sekmelerden saç, elbise, taç, küpe, kolye ve daha fazlasını seç; her biri için tüm renkler ve 🎨 ile istediğin rengi kullanabilirsin. Seçimlerin cihazında kayıtlı kalır.", "Wähle oben Haare, Kleid, Schmuck und Farben. Die Auswahl wird gespeichert."], ["Tur devam ediyor; bitince yeni tura katılabilirsin.", "Die Runde läuft; danach kannst du mitmachen."], ["Hazırsın! Diğerleri bekleniyor…", "Fertig! Warte auf die anderen…"], ["Rapunzel’ini temaya göre giydir, bitince “Hazırım”a bas.", "Kleide Rapunzel zum Thema und tippe auf „Fertig“."], ["Düzenlemeye dön", "Weiter bearbeiten"], ["Hazırım", "Fertig"], ["hazır", "fertig"], ["giyiniyor", "zieht sich an"], ["Puan ver:", "Bewerte:"], ["Şu an sahne senin!", "Deine Bühne!"], ["Tek kişilik defile: arkadaşların katılınca puanlama olur.", "Bewertet wird, sobald Freunde mitmachen."], ["Defileyi izliyorsun", "Du schaust zu"], ["defilenin yıldızı!", "ist der Star der Schau!"], ["Bu turda kimse puan vermedi.", "Niemand hat bewertet."], ["Defile tamamlandı!", "Schau beendet!"], ["yıldız", "Sterne"], ["oy", "Stimmen"], ["Saç bandı", "Haarreif"], ["Saç", "Haare"], ["Çiçek tacı", "Blumenkranz"], ["Çiçek", "Blume"], ["Ten", "Haut"], ["Göz", "Augen"], ["Ruj", "Lippen"], ["Elbise", "Kleid"], ["Süs", "Deko"], ["Ayakkabı", "Schuhe"], ["Prenses tacı", "Prinzessinnenkrone"], ["Taç", "Krone"], ["Küpe", "Ohrringe"], ["Kolye", "Kette"], ["Uzun eldiven", "Lange Handschuhe"], ["Bilezik", "Armband"], ["Elde", "In der Hand"], ["Sırt", "Rücken"], ["Mekan", "Ort"], ["Rapunzel örgüsü", "Rapunzelzopf"], ["Dalgalı açık", "Offen gewellt"], ["Yüksek at kuyruğu", "Hoher Pferdeschwanz"], ["İki örgü", "Zwei Zöpfe"], ["Papatya", "Margerite"], ["Yıldız çiçeği", "Sternblume"], ["Yok", "Keine"], ["Balo", "Ball"], ["Mini", "Mini"], ["Deniz kızı", "Meerjungfrau"], ["Tül tutu", "Tüllrock"], ["Macera", "Abenteuer"], ["Kemer", "Gürtel"], ["Fiyonk", "Schleife"], ["Benekler", "Punkte"], ["Korse bağı", "Korsettschnürung"], ["Çıplak ayak", "Barfuß"], ["Babet", "Ballerinas"], ["Topuklu", "Absätze"], ["Bot", "Stiefel"], ["Kelebek toka", "Schmetterlingsspange"], ["İnci", "Perlen"], ["Halka", "Creolen"], ["Yıldız", "Stern"], ["Kalp", "Herz"], ["Elmas", "Diamant"], ["Boncuk", "Perlenband"], ["Tava", "Pfanne"], ["Sihirli asa", "Zauberstab"], ["Fener", "Laterne"], ["Gül", "Rose"], ["Pelerin", "Umhang"], ["Peri kanadı", "Feenflügel"], ["Kelebek kanadı", "Falterflügel"], ["Kule", "Turm"], ["Orman", "Wald"], ["Saray", "Schloss"], ["Fener gecesi", "Laternennacht"], ["Gül bahçesi", "Rosengarten"], ["Düz", "Einfarbig"], ["Rastgele", "Zufall"], ["Rapunzel’e dön", "Zurücksetzen"],["Bir video önerdi", "Hat ein Video vorgeschlagen"],["Kabul edildi", "Angenommen"],["Kabul et", "Annehmen"],["Reddedildi", "Abgelehnt"],["Reddet", "Ablehnen"],["Başka bir video açıldı", "Ein anderes Video wurde geöffnet"],["video sorunu", "Videoproblem"],["HATA", "FEHLER"],["İzleyici", "Zuschauer"],["Kurucu", "Gastgeber"]].sort((a,b)=>b[0].length-a[0].length).map(([a,b])=>[a,new RegExp((/^[\p{L}\d]/u.test(a)?'(?<![\\p{L}])':'')+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\p{L}$/u.test(a)?'(?![\\p{L}])':''),'gu'),b]),C=new Map();
 const tr=v=>{let o=C.get(v);if(o===undefined){o=ex(v);if(o===v)for(const[a,re,b]of F)if(o.includes(a))o=o.replace(re,()=>b);if(C.size>2000)C.clear();C.set(v,o)}return o};
 for(const k of['fillText','strokeText']){const f=CanvasRenderingContext2D.prototype[k];CanvasRenderingContext2D.prototype[k]=function(t,...a){return f.call(this,de?tr(String(t)):t,...a)}}
 for(const k of['alert','confirm']){const f=window[k].bind(window);window[k]=t=>f(de?tr(String(t)):t)}
 const ex=v=>{const m=v.match(/^([^\p{L}’(]*)(.*?)(\s*)$/su),k=m[2];return D[v.trim()]?v.replace(v.trim(),()=>D[v.trim()]):D[k]?m[1]+D[k]+m[3]:v};
 function set(o,key,get,put){let r=M.get(o)||{};M.set(o,r);const cur=get();if(!r[key]||cur!==r[key].out)r[key]={src:cur};const out=de?tr(r[key].src):r[key].src;r[key].out=out;if(out!==cur)put(out)}
-function run(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(p.closest('script,style,.nm,.m:not(.sys),.gnt,.lgc,[translate=no]'))continue;const t=n;set(t,'t',()=>t.nodeValue,v=>t.nodeValue=v)}
+function run(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(p.closest('script,style,.nm,.m:not(.sys),.gnt,.lgc,[translate=no]')&&!(p.closest('.sgb')&&!p.closest('.nm')))continue;const t=n;set(t,'t',()=>t.nodeValue,v=>t.nodeValue=v)}
 for(const e of document.querySelectorAll('[placeholder],[title],[aria-label]'))for(const a of['placeholder','title','aria-label'])if(e.hasAttribute(a))set(e,a,()=>e.getAttribute(a),v=>e.setAttribute(a,v))}
 const mo=new MutationObserver(()=>{if(de)run()}),b=document.getElementById('bLang');
 b.onclick=()=>{de=!de;document.documentElement.lang=de?'de':'tr';b.textContent=de?'TR':'DE';b.setAttribute('aria-label',de?'Türkçe':'Deutsch');run();document.title=de?'Zusammen schauen':'Birlikte İzle'};
