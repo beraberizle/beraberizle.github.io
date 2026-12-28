@@ -306,13 +306,16 @@ footer button.lk,footer .btn.alt{flex:none;min-height:30px;min-width:0;padding:0
 .anyc input{width:64px;min-height:40px;padding:2px;cursor:pointer;flex:none}
 #clr .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #clr .acts button{font-size:14px;padding:0 8px}
-html.lowc :is(#bLoad,#bCopy,#bRetry,#bSend,#bGame,#cbOk,#clrOk,.m.me,button.sel){box-shadow:inset 0 0 0 1px rgba(127,127,127,.7)}
+html.lowc :is(#bLoad,#bCopy,#bRetry,#bSend,#bGame,#cbOk,#clrOk,.m.me,button.sel,#bTawk){box-shadow:inset 0 0 0 1px rgba(127,127,127,.7)}
 /* ===== Uçan Kuş + Tokyo Drift ===== */
 #fbsc,#carsc,#seasc{display:grid;gap:4px;margin-bottom:8px}
 #fbc,#carc,#seac{display:block;margin:0 auto;width:min(100%,360px,44vh);height:auto;border-radius:10px;border:1px solid var(--bd);touch-action:none;cursor:pointer}
 #carctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:360px;margin:10px auto 0}
 #carctl button{min-height:56px;font-size:24px;touch-action:none}
 #gfb .mu,#gcar .mu,#gsea .mu{text-align:center}
+#bTawk{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;min-height:56px;min-width:56px;padding:0;border-radius:18px;background:var(--ac);color:var(--on);border:0;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.22);cursor:pointer}
+#bTawk[hidden]{display:none}#bTawk:active{transform:scale(.94)}#bTawk svg{width:30px;height:30px}
+#tawkN{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e30a17;color:#fff;border:2px solid var(--card);font:700 11px/16px system-ui,sans-serif}#tawkN[hidden]{display:none}
 #bGame svg{width:32px;height:32px}
 #bGame .hk{display:none}
 /* ===== pembe tema (pembe renk seçilince) ===== */
@@ -322,7 +325,7 @@ html.pink .card{border:2px solid var(--bd);border-radius:24px;box-shadow:0 6px 0
 html.pink :is(button,.btn,input){border-radius:999px}
 html.pink .pill{border-width:2px}
 html.pink h1::after{content:" 🍓"}
-html.pink #bGame{border:3px solid #fff;border-radius:22px;box-shadow:0 5px 0 #ff9fc4}
+html.pink #bGame,html.pink #bTawk{border:3px solid #fff;border-radius:22px;box-shadow:0 5px 0 #ff9fc4}
 html.pink #bGame .nk{display:none}
 html.pink #bGame .hk{display:inline}
 /* ===== Türk bayrağı teması: varsayılan kırmızı ===== */
@@ -332,14 +335,14 @@ html.tr .card{border-top:3px solid #e30a17}
 @media (prefers-color-scheme:dark){
 :root.pink{color-scheme:dark;--bg:#2a1220;--card:#3d1b2e;--tx:#ffe6f1;--mu:#e3a9c3;--bd:#7d3a5a;--you:#55263f}
 html.pink .card{box-shadow:0 6px 0 #5e2a45}
-html.pink #bGame{border-color:#ffd0e4;box-shadow:0 5px 0 #8c3a62}
+html.pink #bGame,html.pink #bTawk{border-color:#ffd0e4;box-shadow:0 5px 0 #8c3a62}
 }
 :root.cabin{color-scheme:dark;--bg:#2a1a12;--card:#3a261b;--tx:#f6e9da;--mu:#cdb29a;--bd:#704a33;--you:#4d3222}
 html.cabin body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20opacity%3D%22.17%22%3E%3Cg%20transform%3D%22translate%2820%2022%29%20rotate%2835%29%20scale%281%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2872%2014%29%20rotate%28-25%29%20scale%280.85%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28100%2066%29%20rotate%2870%29%20scale%281.1%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2846%2070%29%20rotate%28-50%29%20scale%281%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2814%20106%29%20rotate%2810%29%20scale%280.9%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2884%20106%29%20rotate%28-35%29%20scale%280.8%29%22%3E%3Cellipse%20rx%3D%229%22%20ry%3D%2213%22%20fill%3D%22%23d9a273%22/%3E%3Cpath%20d%3D%22M0%20-12Q6%20-4%200%200T0%2012%22%20stroke%3D%22%231d110a%22%20stroke-width%3D%221.9%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
 html.cabin h1,html.cabin h2{font-family:Georgia,"Times New Roman",serif}
 html.cabin h1::after{content:" ☕"}
 html.cabin .card{border-radius:18px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(217,162,115,.35),0 10px 26px rgba(0,0,0,.4)}
-html.cabin #bGame{border:2px solid #e9c9a5}
+html.cabin #bGame,html.cabin #bTawk{border:2px solid #e9c9a5}
 /* ===== vampir teması (siyah seçilince) ===== */
 :root.vamp{color-scheme:dark;--bg:#000000;--card:#050506;--tx:#c4c4c8;--mu:#737378;--bd:#1c1c20;--you:#0f0f11}
 html.vamp body{background:radial-gradient(ellipse at 50% 20%,transparent 30%,#000 90%) fixed,#060306}
@@ -347,7 +350,7 @@ html.vamp h1,html.vamp h2{font-family:"Palatino Linotype",Palatino,"Book Antiqua
 html.vamp h1::after{content:" 🦇"}
 html.vamp .card{border-radius:4px;border:1px solid var(--bd);box-shadow:inset 0 1px 0 #2a2a30,0 14px 34px #000}
 html.vamp :is(button,.btn,input){border-radius:4px}
-html.vamp :is(.bar,.ctl,.line,.msgrow,.acts) :is(button,.btn,input):not(.il,.lk),html.vamp :is(#bColor,#bGame){border:1px solid #2b2b31}
+html.vamp :is(.bar,.ctl,.line,.msgrow,.acts) :is(button,.btn,input):not(.il,.lk),html.vamp :is(#bColor,#bGame,#bTawk){border:1px solid #2b2b31}
 html.vamp :is(#snow,#gar){display:none}
 #vsc{display:none}
 /* şato sahnesi artık çerçevesiz, tam ekran arka plan */
@@ -388,6 +391,7 @@ transition:transform .6s cubic-bezier(.2,1.25,.4,1),opacity .4s ease;touch-actio
 #ytn .ytx{flex:none;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:rgba(127,127,127,.18);color:var(--mu);font-size:15px;line-height:1}
 @media(prefers-reduced-motion:reduce){#ytn,#ytn.on .ytic{transition:opacity .3s;animation:none}}
 
+body:has(#gm:not([hidden])) #ytn{visibility:hidden}
 /* ===== oylama + kullanıcı menüsü ===== */
 #poll{border:1px solid var(--ac);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--bg)}
 #poll .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
@@ -449,6 +453,7 @@ button.dng{background:#c62828;color:#fff;border:0}
 <body>
 <div id="intro" role="img" aria-label="OP-N Digital Sunar"><div><div class="t"></div><div class="ln"></div><div class="s">Sunar</div></div></div>
 <div id="rpk" hidden></div>
+<button id="bTawk" type="button" hidden aria-label="Canlı destek" title="Canlı destek"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.6"/></svg><i id="tawkN" hidden></i></button>
 <button id="bGame" aria-label="Mini oyun" title="Mini oyun"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.6 4.2a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2 2.4A2.6 2.6 0 0 1 2 15.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3"/><g class="nk" fill="currentColor" stroke="none"><circle cx="15.2" cy="12" r="1.1"/><circle cx="17.6" cy="10" r="1.1"/></g><g class="hk" fill="currentColor" stroke="none"><path d="M16.4 13.4l-2.2-2.1c-1.2-1.4.8-3.1 2.2-1.6 1.4-1.5 3.4.2 2.2 1.6z"/></g></svg><i id="gdot" hidden></i></button>
 <div id="adult" hidden role="dialog" aria-modal="true"><div class="box"><div class="tag">+18</div><p>Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.</p><div class="acts"><button class="alt" id="adNo">Vazgeç</button><button id="adYes">Anladım, seç</button></div></div></div>
 <div id="pv" hidden role="dialog" aria-modal="true"><div class="box"><div class="pw"><img id="pvi" class="pimg" alt="önizleme"></div><div class="tg"><button class="alt sel" id="pvOk">Uygun</button><button class="alt" id="pvAd">+18</button></div><div class="acts"><button class="alt" id="pvNo">İptal</button><button id="pvGo">Gönder</button></div></div></div>
@@ -1504,7 +1509,22 @@ function spPhoto(){const h=SP.mode==='h';
 $('sps').addEventListener('pointerdown',e=>{const g=e.target.closest('.pim');if(!g||SP.done)return;e.preventDefault();
  const p=SP.pts[+g.dataset.i];if(!p||!p.on)return;if(--p.hp>0){g.classList.add('sm');return}
  p.on=0;g.classList.add('out');setTimeout(()=>g.remove(),260);SP.left--;spHead();if(SP.left<=0)spFinish()});
-function spShow(){spPhoto()}
+function spHead(){const s=Math.floor(((SP.done||Date.now())-SP.t0)/1000),b=SP.best[SP.mode];
+ $('spi').textContent='Kalan: '+SP.left+'/'+SP.total+' · ⏱️ '+s+' sn'+(b?' · en iyi '+b+' sn':'')}
+function spNew(){clearInterval(spint);const k=SP.mode;
+ do SP.col=spp(SPOJE);while(SP.col===spcol0);spcol0=SP.col;
+ SP.acc=Math.random()<.35?spp(SPOJE.filter(c=>c!==SP.col)):'';
+ $('spw').style.background=SP.col;$('spw2').hidden=!SP.acc;if(SP.acc)$('spw2').style.background=SP.acc;
+ $('spH').classList.toggle('sel',k==='h');$('spF').classList.toggle('sel',k==='f');$('spr').hidden=true;
+ SP.pts=spGen();SP.left=SP.total=SP.pts.length;SP.done=0;SP.t0=Date.now();spPhoto();spHead();spint=setInterval(spHead,500)}
+function spFinish(){SP.done=Date.now();clearInterval(spint);
+ const s=Math.max(1,Math.floor((SP.done-SP.t0)/1000)),k=SP.mode,rec=!SP.best[k]||s<SP.best[k];
+ if(rec){SP.best[k]=s;try{localStorage.setItem('bi_sp_'+k,s)}catch(e){}}
+ spHead();const r=$('spr'),t=document.createElement('b');t.textContent='✨ '+(k==='h'?'El':'Ayak')+' pırıl pırıl!';r.textContent='';r.append(t,s+' sn'+(rec?' · yeni rekor 🏆':''));r.hidden=false}
+function spStart(){gShow('sp');spNew()}
+$('spn').onclick=spNew;
+$('spH').onclick=()=>{SP.mode='h';spNew()};
+$('spF').onclick=()=>{SP.mode='f';spNew()};
 function spStop(){clearInterval(spint)}
 /* ===== MİNİ OYUNLAR: Uçan Kuş ve Tokyo Drift (iki kişi, canlı skor) ===== */
 function arcMake(id,cv){const A={id,cv:$(cv),me:{s:0,b:0,on:0},ops:[0,1,2,3].map(()=>({s:0,b:0,on:0})),ph:0,raf:0,tl:0,sent:0,ls:0,end:0};
@@ -2587,6 +2607,18 @@ mo.observe(document.body,{subtree:true,childList:true,characterData:true,attribu
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+/* canlı destek: varsayılan balon gizlenir, yerine site rengini kullanan #bTawk gösterilir */
+(function(){
+var b=document.getElementById('bTawk'),n=document.getElementById('tawkN');
+function closed(){Tawk_API.hideWidget();b.hidden=false}
+Tawk_API.onBeforeLoad=function(){Tawk_API.hideWidget()};
+Tawk_API.onLoad=function(){if(Tawk_API.isChatMaximized())b.hidden=true;else closed()};
+Tawk_API.onChatMaximized=function(){b.hidden=true;n.hidden=true};
+Tawk_API.onChatMinimized=closed;
+Tawk_API.onChatHidden=function(){b.hidden=false};
+Tawk_API.onUnreadCountChanged=function(c){n.textContent=c>9?'9+':c;n.hidden=!(c>0)};
+b.onclick=function(){Tawk_API.showWidget();Tawk_API.maximize()};
+})();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
