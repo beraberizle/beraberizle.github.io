@@ -39,6 +39,8 @@ input{width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--tx
 .bar{margin-bottom:12px}.bar.two{grid-auto-flow:row;grid-template-columns:1fr auto}
 .ctl{margin-top:10px}
 .rd .bdg{position:absolute;left:50%;top:-.85em;transform:translateX(-50%);font-size:.75em}
+.gna .rd{width:28px;height:28px;margin:0;vertical-align:middle}
+.gna .rd .bdg{top:-6px;left:auto;right:-6px;transform:none;font-size:13px}
 .rd{position:relative;margin-top:.4em;display:inline-block;width:1.4em;height:1.4em;margin-right:4px;vertical-align:-.3em;background:url(data:image/png;base64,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) center/contain no-repeat;image-rendering:pixelated}
 .rd.g{background-image:url(data:image/png;base64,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)}
 /* defile */
@@ -467,7 +469,7 @@ button.dng{background:#c62828;color:#fff;border:0}
 <button id="bGame" aria-label="Mini oyun" title="Mini oyun"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a5 5 0 0 1 4.9 4l.6 4.2a2.6 2.6 0 0 1-4.5 2.2L15.5 15h-7l-2 2.4A2.6 2.6 0 0 1 2 15.2L2.6 11a5 5 0 0 1 4.9-4z"/><path d="M8 9.5v3M6.5 11h3"/><g class="nk" fill="currentColor" stroke="none"><circle cx="15.2" cy="12" r="1.1"/><circle cx="17.6" cy="10" r="1.1"/></g><g class="hk" fill="currentColor" stroke="none"><path d="M16.4 13.4l-2.2-2.1c-1.2-1.4.8-3.1 2.2-1.6 1.4-1.5 3.4.2 2.2 1.6z"/></g></svg><i id="gdot" hidden></i></button>
 <div id="adult" hidden role="dialog" aria-modal="true"><div class="box"><div class="tag">+18</div><p>Müstehcen, çıplak, şiddet içeren veya rahatsız edici fotoğraf gönderme. Sadece uygun görseller paylaş.</p><div class="acts"><button class="alt" id="adNo">Vazgeç</button><button id="adYes">Anladım, seç</button></div></div></div>
 <div id="pv" hidden role="dialog" aria-modal="true"><div class="box"><div class="pw"><img id="pvi" class="pimg" alt="önizleme"></div><div class="tg"><button class="alt sel" id="pvOk">Uygun</button><button class="alt" id="pvAd">+18</button></div><div class="acts"><button class="alt" id="pvNo">İptal</button><button id="pvGo">Gönder</button></div></div></div>
-<div id="gm" hidden><div class="gbox"><div class="gtop"><div style="display:flex;align-items:center;gap:8px;min-width:0"><button class="alt" id="gback" hidden>‹ Oyunlar</button><b id="gtit">🎮 Mini oyunlar</b></div><button class="alt" id="gx">✕ Kapat</button></div><div id="gmenu"><button class="gcard" data-g="mor"><span class="ge"><svg viewBox="0 0 16 20" width="30" height="38" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7c4dff" d="M2 0h12v20h-3v-2H5v2H2z"/><path fill="#ffd54a" d="M4 1h8v2H4z"/><path fill="#160b30" d="M4 4h8v7H4z"/><path fill="#7dffb0" d="M5 8h3v1H5zM10 6h1v1h-1z"/><path fill="#c7a6ff" d="M2 12h12v3H2z"/><path fill="#ff5c8a" d="M5 11h2v2H5zM10 13h2v1h-2z"/></svg></span><span>Mor Arcade<small>Labirent, bloklar, yılan ve rekorlar</small></span></button><button class="gcard" data-g="ml"><span class="ge">👗</span><span>midlake<small>Giydir ve defileye çıkar</small></span></button><button class="gcard" data-g="sea"><span class="ge">⛵</span><span>Gece Bahçesi<small id="gl_sea">Gece denizinde yıldız topla</small></span></button><button class="gcard" data-g="hb"><span class="ge">⚽</span><span>Kafa Topu<small id="gl_hb">İlk 10 golü atan kazanır · 4 kişiye kadar</small></span></button><button class="gcard" data-g="bb"><span class="ge">🏀</span><span>Basketbol<small id="gl_bb">45 saniyede en çok sayıyı at</small></span></button><button class="gcard" data-g="sp"><span class="ge">💅</span><span>Sivilce Temizliği<small id="gl_sp">Güzel el &amp; ayakları pırıl pırıl yap</small></span></button><button class="gcard" data-g="fb"><span class="ge">🐦</span><span>Uçan Kuş<small id="gl_fb">Boruların arasından geç</small></span></button><button class="gcard" data-g="car"><span class="ge">🏎️</span><span>Tokyo Drift<small id="gl_car">Gece yollarında drift at, çarpma</small></span></button><button class="gcard" data-g="ok"><span class="ge">🀄</span><span>Okey<small id="gl_ok">4 kişilik taş oyunu</small></span></button><button class="gcard" data-g="ps"><span class="ge">🃏</span><span>Pişti<small id="gl_ps">2 kişilik kart oyunu · vale ve eşleşen kartla yığını topla</small></span></button></div><div id="gfb" hidden><div id="fbsc"></div><canvas id="fbc" width="360" height="480"></canvas><p class="mu">Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.</p></div><div id="gcar" hidden><div id="carsc"></div><canvas id="carc" width="360" height="480"></canvas><div id="carctl"><button id="carL" aria-label="Sola dön">◀</button><button id="carR" aria-label="Sağa dön">▶</button></div><p class="mu">Ok tuşlarını, düğmeleri veya ekranın solunu/sağını basılı tutarak dön. Bariyerlere ve dubalara çarpma; drift ek puan verir.</p></div><div id="gsea" hidden><div id="seasc"></div><canvas id="seac" width="360" height="480"></canvas><p class="mu">Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.</p></div><div id="ghb" hidden><canvas id="hc" width="1000" height="420"></canvas><div id="hctl"><div class="hg"><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div><div class="hg"><button data-k="j" aria-label="Zıpla">⤒</button><button data-k="k" aria-label="Vur">⚽</button></div></div><p class="mu" id="hinfo"></p></div><div id="gsp" hidden><div id="spt"><button id="spH" class="sel">🖐️ El</button><button id="spF">🦶 Ayak</button><span class="sw">💅 Oje <i id="spw"></i><i id="spw2" hidden></i></span></div><div id="spi"></div><div id="sps"></div><div id="spr" hidden></div><div class="crow" style="margin-top:8px"><button id="spn">🔄 Yeni tur (yeni oje)</button></div><p class="mu">Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.</p></div><div id="gbb" hidden><div id="bbsc"></div><canvas id="bbc" width="600" height="340"></canvas><p class="mu">Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. Hepiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="gok" hidden></div><div id="gps" hidden></div></div></div>
+<div id="gm" hidden><div class="gbox"><div class="gtop"><div style="display:flex;align-items:center;gap:8px;min-width:0"><button class="alt" id="gback" hidden>‹ Oyunlar</button><b id="gtit">🎮 Mini oyunlar</b></div><button class="alt" id="gx">✕ Kapat</button></div><div id="gmenu"><button class="gcard" data-g="mor"><span class="ge"><svg viewBox="0 0 16 20" width="30" height="38" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7c4dff" d="M2 0h12v20h-3v-2H5v2H2z"/><path fill="#ffd54a" d="M4 1h8v2H4z"/><path fill="#160b30" d="M4 4h8v7H4z"/><path fill="#7dffb0" d="M5 8h3v1H5zM10 6h1v1h-1z"/><path fill="#c7a6ff" d="M2 12h12v3H2z"/><path fill="#ff5c8a" d="M5 11h2v2H5zM10 13h2v1h-2z"/></svg></span><span>Mor Arcade<small id="gl_mor">Labirent, bloklar, yılan ve rekorlar</small></span></button><button class="gcard" data-g="ml"><span class="ge">👗</span><span>midlake<small>Giydir ve defileye çıkar</small></span></button><button class="gcard" data-g="sea"><span class="ge">⛵</span><span>Gece Bahçesi<small id="gl_sea">Gece denizinde yıldız topla</small></span></button><button class="gcard" data-g="hb"><span class="ge">⚽</span><span>Kafa Topu<small id="gl_hb">İlk 10 golü atan kazanır · 4 kişiye kadar</small></span></button><button class="gcard" data-g="bb"><span class="ge">🏀</span><span>Basketbol<small id="gl_bb">45 saniyede en çok sayıyı at</small></span></button><button class="gcard" data-g="sp"><span class="ge">💅</span><span>Sivilce Temizliği<small id="gl_sp">Güzel el &amp; ayakları pırıl pırıl yap</small></span></button><button class="gcard" data-g="fb"><span class="ge">🐦</span><span>Uçan Kuş<small id="gl_fb">Boruların arasından geç</small></span></button><button class="gcard" data-g="car"><span class="ge">🏎️</span><span>Tokyo Drift<small id="gl_car">Gece yollarında drift at, çarpma</small></span></button><button class="gcard" data-g="ok"><span class="ge">🀄</span><span>Okey<small id="gl_ok">4 kişilik taş oyunu</small></span></button><button class="gcard" data-g="ps"><span class="ge">🃏</span><span>Pişti<small id="gl_ps">2 kişilik kart oyunu · vale ve eşleşen kartla yığını topla</small></span></button></div><div id="gfb" hidden><div id="fbsc"></div><canvas id="fbc" width="360" height="480"></canvas><p class="mu">Kanat çırpmak için ekrana dokun veya Boşluk tuşuna bas. Skorlar canlı görünür.</p></div><div id="gcar" hidden><div id="carsc"></div><canvas id="carc" width="360" height="480"></canvas><div id="carctl"><button id="carL" aria-label="Sola dön">◀</button><button id="carR" aria-label="Sağa dön">▶</button></div><p class="mu">Ok tuşlarını, düğmeleri veya ekranın solunu/sağını basılı tutarak dön. Bariyerlere ve dubalara çarpma; drift ek puan verir.</p></div><div id="gsea" hidden><div id="seasc"></div><canvas id="seac" width="360" height="480"></canvas><p class="mu">Parmağını sağa sola sürükle veya ok tuşlarını kullan. Kayan yıldızları topla, şimşeklerden kaç. 3 canın var.</p></div><div id="ghb" hidden><canvas id="hc" width="1000" height="420"></canvas><div id="hctl"><div class="hg"><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div><div class="hg"><button data-k="j" aria-label="Zıpla">⤒</button><button data-k="k" aria-label="Vur">⚽</button></div></div><p class="mu" id="hinfo"></p></div><div id="gsp" hidden><div id="spt"><button id="spH" class="sel">🖐️ El</button><button id="spF">🦶 Ayak</button><span class="sw">💅 Oje <i id="spw"></i><i id="spw2" hidden></i></span></div><div id="spi"></div><div id="sps"></div><div id="spr" hidden></div><div class="crow" style="margin-top:8px"><button id="spn">🔄 Yeni tur (yeni oje)</button></div><p class="mu">Sivilcelere dokunup temizle. Sarı başlı olanlar iki dokunuş ister. Her turda oje rengi ve ten tonu değişir.</p></div><div id="gbb" hidden><div id="bbsc"></div><canvas id="bbc" width="600" height="340"></canvas><p class="mu">Ekranda geriye doğru sürükleyip bırak, top fırlasın. 45 saniyede en çok sayıyı yapan kazanır. Hepiniz aynı anda oynayabilirsiniz, skorlar canlı görünür.</p></div><div id="gok" hidden></div><div id="gps" hidden></div></div></div>
 <div id="clr" hidden role="dialog" aria-modal="true" aria-labelledby="clrT"><div class="box"><h2 id="clrT">🎨 Site rengi</h2><div class="sws" id="sws"></div><label class="anyc">İstediğin rengi seç<input type="color" id="clrIn" value="#e5322d"></label><div class="acts"><button class="alt" id="clrDef">↺ Kırmızıya dön</button><button id="clrOk">Tamam</button></div></div></div>
 <div id="lb"><img id="lbi" alt=""></div>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -511,6 +513,7 @@ button.dng{background:#c62828;color:#fff;border:0}
       <button class="alt" id="bFs"><i class="bi">⛶</i><span>Tam ekran</span></button>
       <button class="alt" id="bSync"><i class="bi">⟳</i><span>Eşitle</span></button>
       <button class="alt adm-only" id="bAP" title="Videoyu oynat veya durdur"><i class="bi">⏯</i><span>Oynat / Durdur</span></button>
+      <button class="alt" id="bNewS" hidden><i class="bi">♻️</i><span>Yeni link</span></button>
       <button class="alt host-only" id="bLock" title="Kilitliyken Yeni link düğmesi çalışmaz"></button>
     </div>
     <p class="mu note guest-only">Video kurucuyla birlikte oynar. Video sessiz başlar; videodaki “Dokun: sesi aç” düğmesine bas. Link yapıştırıp öneri gönderebilirsin; kurucu 3 dakika içinde cevap vermezse öneriler için oylama açılır.</p>
@@ -542,6 +545,7 @@ const MAXP=4;const MUTE=[0,0,0,0];let ME=isHost?0:1;const dName=i=>i===0?'Kurucu
 try{document.documentElement.style.setProperty('--bdgimg','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 110 690 800">'+BADGE_INNER+'</svg>')+'")')}catch(e){}
 const PN=[0,1,2,3].map(dName),PEB=DEMO.slice(),BDG=[0,0,0,0],PE=new Proxy(PEB,{get:(t,p)=>(typeof p==='string'&&/^[0-3]$/.test(p)&&BDG[+p])?BADGE:t[p]}),PD=['','','',''],PON=[1,0,0,0];const N=i=>PN[i]?PN[i].replace(/:rd[bg]/gi,'').replace(/\s+/g,' ').trim()||dName(i):'?';
 const cleanName=v=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\u{1F6E1}\uFE0F?/gu,'').replace(/\s+/g,' ').trim().slice(0,/:rd[bg]/i.test(v)?25:20);
+const isSup=v=>/:rd[bg]/i.test(String(v||''));
 let myName='';try{myName=cleanName(localStorage.getItem('bi_name'))}catch(e){}
 if(myName)PN[ME]=myName;
 const EMOS=['🎬','🍿','😎','🥰','😂','🤩','🥳','😇','🤗','😺','🐶','🦊','🐼','🐰','🐻','🐸','🦄','🐧','🌸','🌙','⭐','🔥','💖','🍓','🍕','⚽','🎮','🎧','🚀','👑'];
@@ -592,7 +596,7 @@ function chips(){for(let k=0;k<MAXP;k++){const el=$('c'+k),here=k===ME||!!PON[k]
  el.hidden=!here&&!isHost;el.textContent='';el.style.opacity=here?'':'.5';
  if(here){el.append(nm(k));if(me)el.append(' (sen)');if(isHost?MUTE[k]:ADMOK&&AMUTE[k])el.append(' 🔇');if(isHost){const i=k===0?devStr:PD[k];if(i)el.append(' · '+i)}}
  else el.append('Boş · bekleniyor');
- const mu=(isHost||ADMOK)&&!me&&here&&k>0,act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>openUm(k):null;
+ const mu=(isHost||ADMOK)&&!me&&here&&(k>0||ADMSUP),act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>openUm(k):null;
  el.classList.toggle('own',me);el.classList.toggle('mut',mu);el.tabIndex=act?0:-1;if(act)el.setAttribute('role','button');else el.removeAttribute('role');
  el.title=me?'Adını ve emojini değiştir':mu?'Sessize al veya odadan at':'';
  el.onclick=act;
@@ -682,11 +686,12 @@ function rid(){const a=new Uint8Array(12);crypto.getRandomValues(a);return 'bi'+
 
 /* bağlantı */
 function send(o,to){
+ if(isHost&&MUTE[0]&&MT.has(o.t)&&o.f===undefined)return false;
  if(isHost){let ok=false;for(let k=1;k<MAXP;k++){const c=conns[k];if(c&&c.open&&(to===undefined||to===k)){try{c.send(o);ok=true}catch(e){}}}return ok}
  if(conn&&conn.open){conn.send(o);return true}return false}
 const RELAY=new Set(['typ','chat','imgc','edit','rx','bb','fb','car','sea','mor']);
 const MT=new Set(['typ','chat','imgc','edit','rx','sug','pv','stk']);
-function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;send({t:'mute',on:MUTE[k]},k);log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
+function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;if(k===0)log(MUTE[0]?'Kurtarıcı seni sessize aldı: mesajların gönderilmiyor':'Kurtarıcı seni sessizden çıkardı');else send({t:'mute',on:MUTE[k]},k);if(k!==0)log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PEB[0]=myEmo&&myEmo!=='@'?myEmo:DEMO[0];BDG[0]=myEmo==='@'?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
  send({t:'roster',n:PN,e:PEB,b:BDG,on:PON});pChange();try{pollCheck()}catch(e){}}
@@ -705,7 +710,7 @@ function wire(c,k){
    recv(d)}
   else if(conn===c){if(d&&typeof d==='object'){const f=d.f;d.f=(Number.isInteger(f)&&f>=0&&f<MAXP&&f!==ME)?f:0}recv(d)}});
  c.on('close',()=>{
-  if(host){if(conns[k]!==c)return;conns[k]=null;ADM[k]=0;lastLeftS[k]=Date.now();PD[k]='';roster();hostStat();log(N(k)+' ayrıldı. Geri gelince otomatik bağlanacak.');if(!isConn())ui(false);return}
+  if(host){if(conns[k]!==c)return;conns[k]=null;ADM[k]=0;SUP[k]=0;lastLeftS[k]=Date.now();PD[k]='';roster();hostStat();log(N(k)+' ayrıldı. Geri gelince otomatik bağlanacak.');if(!isConn())ui(false);return}
   if(conn!==c)return;conn=null;ui(false);chips();
   if(full)return;
   status(N(0)+' bekleniyor, yeniden bağlanılıyor...');log('Bağlantı koptu. Otomatik olarak yeniden bağlanılıyor...');if(guestRedial)guestRedial()});
@@ -789,7 +794,7 @@ function mqDial(){
   const c=await mqGet();if(mc.closed)return;mc.cl=c;const gt=R.T+'/g/'+mc.sid;mc.out=R.T+'/h';c.subscribe(gt);
   mc.hh=(topic,m)=>{if(topic!==gt||m.length>200000)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid&&typeof d.e==='string')mc.take(d.e)};mqH.push(mc.hh);
   const hello=async()=>{if(mc.closed||mc.open)return;
-   const e=await seal(R.K,JSON.stringify({t:Date.now()}),'hello'+mc.sid+p),d=await seal(mc.key,JSON.stringify({tok:myTok}),'tok'+mc.sid);
+   const e=await seal(R.K,JSON.stringify({t:Date.now()}),'hello'+mc.sid+p),d=await seal(mc.key,JSON.stringify({tok:myTok,sk:myName}),'tok'+mc.sid);
    c.publish(mc.out,JSON.stringify({k:'h',s:mc.sid,p,e,d}));setTimeout(hello,2000)};
   hello()})().catch(()=>{});
  return mc}
@@ -803,13 +808,13 @@ function mqHostStart(accept){
   const onHello=async d=>{
    if(typeof d.p!=='string'||d.p.length!==87||typeof d.e!=='string'||typeof d.d!=='string')return;
    const h=await unseal(R.K,d.e,'hello'+d.s+d.p);if(!(Math.abs(Date.now()-h.t)<6e5))return;
-   const key=await pairKey(priv,d.p,d.s),tok=String((await unseal(key,d.d,'tok'+d.s)).tok||'').slice(0,40);
+   const key=await pairKey(priv,d.p,d.s),td=await unseal(key,d.d,'tok'+d.s),tok=String(td.tok||'').slice(0,40),sup=isSup(td.sk);
    if(mqTopic!==pub||!/^\w{8,40}$/.test(tok))return;
    let mc=mqReg[tok];
    if(mc&&mc.sid===d.s&&!mc.closed){mc.pub({k:'w'});return}
    if(mqSeen.has(d.s))return;mqSeen.add(d.s);
    if(mc){mc.silent=true}
-   mc=new MqConn();mc.host=true;mc.cl=c;mc.out=R.T+'/g/'+d.s;mc.sid=d.s;mc.key=key;mc.metadata={tok};mqReg[tok]=mc;
+   mc=new MqConn();mc.host=true;mc.cl=c;mc.out=R.T+'/g/'+d.s;mc.sid=d.s;mc.key=key;mc.metadata={tok};mc.sup=sup;mqReg[tok]=mc;
    mqAccept(mc);mc.open=true;mc.pub({k:'w'});mc.emit('open')};
   mqHostH=(topic,m)=>{if(topic!==R.T+'/h'||m.length>200000)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
    if(!d||typeof d.s!=='string'||d.s.length>20)return;
@@ -824,18 +829,18 @@ function startHost(id,tries){
  peer.on('open',i=>{link=linkFor(i);$('bCopy').disabled=false;hostStat()});
  const accept=c=>{
   const tok=String((c.metadata&&c.metadata.tok)||'').slice(0,40);
-  if(tok&&banned(tok)){c.on('open',()=>{try{c.send({t:'kick',b:1})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
+  if(tok&&!c.sup&&banned(tok)){c.on('open',()=>{try{c.send({t:'kick',b:1})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},600)});return}
   let k=0;if(tok)for(let j=1;j<MAXP;j++)if(toks[j]===tok){k=j;break}
-  if(!k&&vlock){c.on('open',()=>{c.send({t:'locked'});setTimeout(()=>{try{c.close()}catch(e){}},600)});if(Date.now()-lastLockLog>15000){lastLockLog=Date.now();log('Oda kilitli: yeni biri girmeye çalıştı, kilidi açınca alınacak.')}return}
+  if(!k&&vlock&&!c.sup){c.on('open',()=>{c.send({t:'locked'});setTimeout(()=>{try{c.close()}catch(e){}},600)});if(Date.now()-lastLockLog>15000){lastLockLog=Date.now();log('Oda kilitli: yeni biri girmeye çalıştı, kilidi açınca alınacak.')}return}
   if(!k){
    for(let j=1;j<MAXP;j++)if(!toks[j]){k=j;break}
    if(!k)for(let j=1;j<MAXP;j++)if(!conns[j]&&Date.now()-lastLeftS[j]>=120000){k=j;break}  /* ayrılan kişinin yeri 2 dk ayrılır */
-   if(k){toks[k]=tok;MUTE[k]=0;ADM[k]=0;BDG[k]=0;PN[k]=dName(k);PE[k]=DEMO[k];PD[k]=''}}
+   if(k){toks[k]=tok;MUTE[k]=0;SUP[k]=0;ADM[k]=0;BDG[k]=0;PN[k]=dName(k);PE[k]=DEMO[k];PD[k]=''}}
   if(!k){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>{try{c.close()}catch(e){}},600)});return}  /* oda dolu */
   const take=()=>{if(conns[k]){const o=conns[k];conns[k]=null;try{o.close()}catch(e){}}conns[k]=c;wire(c,k)};
   /* çalışan yedek hat, yeni doğrudan hat gerçekten açılmadan bırakılmaz */
   if(!c.mq&&conns[k]&&conns[k].mq&&conns[k].open)c.on('open',()=>{if(toks[k]===tok){c.sw=true;take()}});else take()};
- peer.on('connection',accept);mqHostStart(accept);
+ peer.on('connection',c=>{const sk=c.metadata&&c.metadata.sk;if(!sk)return accept(c);c.sup=isSup(sk);accept(c)});mqHostStart(accept);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
   if(e.type==='unavailable-id'){ /* eski oturum sunucuda temizlenene kadar AYNI linkle tekrar dene */
@@ -849,14 +854,14 @@ function startGuest(){
  peer=hasPeer?new Peer(undefined,{config:ICE}):NOPEER;
  const dial=()=>{if(conn||full||kicked||peer.destroyed)return;
   const direct=hasPeer&&peer.open;
-  if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok}});wire(conn)}
+  if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myName}});wire(conn)}
   setTimeout(()=>{if(full||(conn&&(conn.open||conn.mq)))return;
    const o=conn;conn=null;if(o){try{o.close()}catch(e){}}
    conn=mqDial();wire(conn)},direct?4000:0)};
  guestRedial=()=>{tries=0;max=60;setTimeout(dial,2500)};
  let upg=null;
  setInterval(()=>{if(upg||kicked||full||!conn||!conn.mq||!conn.open||!hasPeer||peer.destroyed||!peer.open)return;
-  const c=upg=peer.connect(room,{reliable:true,metadata:{tok:myTok}});if(!c){upg=null;return}
+  const c=upg=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myName}});if(!c){upg=null;return}
   c.on('open',()=>{if(!conn||!conn.mq||kicked){c.close();return}const old=conn;conn=c;c.sw=true;wire(c);old.silent=true;old.close()});
   setTimeout(()=>{if(conn!==c){try{c.close()}catch(e){}}upg=null},15000)},20000);
  peer.on('open',dial);setTimeout(()=>{if(!conn)dial()},hasPeer?3000:0);
@@ -882,10 +887,11 @@ else{let id=null;try{id=localStorage.getItem('bi_room2')}catch(e){}
 $('bCopy').onclick=async()=>{
  try{await navigator.clipboard.writeText(link)}catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
  $('bCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('bCopy').textContent='🔗 Davet linkini kopyala',2000)};
-$('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;
- for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;BDG[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}const n=rid();try{localStorage.setItem('bi_room2',n)}catch(e){}
+function newRoom(n,keyReady){
+ for(let k=1;k<MAXP;k++){toks[k]=null;MUTE[k]=0;SUP[k]=0;ADM[k]=0;lastLeftS[k]=0;const o=conns[k];conns[k]=null;if(o){try{o.close()}catch(e){}}PON[k]=0;BDG[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k]}try{BAN={};banSave();sugClear()}catch(e){}try{localStorage.setItem('bi_room2',n)}catch(e){}
  if(conn){try{conn.close()}catch(e){}conn=null}ui(false);chips();$('bCopy').disabled=true;
- try{peer.destroy()}catch(e){}hostId=n;loadHostKey(true).then(()=>startHost(n));log('Yeni davet linki hazır, eskisi artık çalışmaz.')};
+ try{peer.destroy()}catch(e){}hostId=n;(keyReady?Promise.resolve():loadHostKey(true)).then(()=>startHost(n));log('Yeni davet linki hazır, eskisi artık çalışmaz.')}
+$('bNew').onclick=()=>{if(vlock||!confirm('Eski davet linki iptal olur ve bağlı olan kişiler çıkarılır. Devam?'))return;newRoom(rid())};
 
 /* içerik filtresi: dini, siyasi, ırkçı kötü yorumlar */
 const MOD=(()=>{
@@ -1207,7 +1213,7 @@ let asm={};
 function recv(m){
  if(kicked||!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
- if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);roster()}return}
+ if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);supCheck(m.f);roster()}return}
  if(t==='slot'){lockTries=0;fullTries=0;const sw=!!(conn&&conn.sw);if(ADMOK&&!sw)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status(conn&&conn.mq?'bağlı (yedek hat)':'bağlı',true);ui(true);if(!sw)log('Bağlandınız! 🎉')}return}
  if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
@@ -1308,8 +1314,8 @@ function gShow(n){gsel=n;$('gmenu').hidden=n!=='menu';$('ghb').hidden=n!=='hb';$
  $('gtit').textContent=n==='fb'?'Uçan Kuş':n==='car'?'Tokyo Drift':n==='sea'?'Gece Bahçesi':n==='hb'?'Kafa Topu':n==='bb'?'Basketbol':n==='sp'?'Sivilce Temizliği':n==='ok'?'🀄 Okey':n==='ps'?'🃏 Pişti':'🎮 Mini oyunlar';if(n==='menu')glabels()}
 function whoIn(A){return [0,1,2,3].filter(k=>k!==ME&&PON[k]&&A.ops[k].on).map(k=>N(k)).join(', ')}
 function glabels(){
- [['hb',hbWho(),'İlk 10 golü atan kazanır · 4 kişiye kadar'],['bb',whoIn(BB),'45 saniyede en çok sayıyı at'],['sp','','Güzel el & ayakları pırıl pırıl yap'],['fb',whoIn(FB),'Boruların arasından geç'],['car',whoIn(CAR),'Gece yollarında drift at, çarpma'],['sea',whoIn(SEA),'Gece denizinde yıldız topla'],['ok',cgOn('ok'),'4 kişilik taş oyunu'],['ps',cgOn('ps'),'2 kişilik kart oyunu · vale ve eşleşen kartla yığını topla']].forEach(([k,w,d])=>{const e=$('gl_'+k),on=!!w;e.textContent=on?w+' oyunda · katıl!':d;e.className=on?'on':''})}
-function gdotUp(){const w=[hbWho(),whoIn(BB),whoIn(FB),whoIn(CAR),whoIn(SEA),cgOn('ok'),cgOn('ps')].filter(Boolean).join(', ');$('gdot').hidden=!w;$('bGame').title='Mini oyun'+(w?' · '+w+' oyunda':'')}
+ [['mor',window.morWho?window.morWho():'','Labirent, bloklar, yılan ve rekorlar'],['hb',hbWho(),'İlk 10 golü atan kazanır · 4 kişiye kadar'],['bb',whoIn(BB),'45 saniyede en çok sayıyı at'],['sp','','Güzel el & ayakları pırıl pırıl yap'],['fb',whoIn(FB),'Boruların arasından geç'],['car',whoIn(CAR),'Gece yollarında drift at, çarpma'],['sea',whoIn(SEA),'Gece denizinde yıldız topla'],['ok',cgOn('ok'),'4 kişilik taş oyunu'],['ps',cgOn('ps'),'2 kişilik kart oyunu · vale ve eşleşen kartla yığını topla']].forEach(([k,w,d])=>{const e=$('gl_'+k),on=!!w;e.textContent=on?w+' oyunda · katıl!':d;e.className=on?'on':''})}
+function gdotUp(){const w=[window.morWho?window.morWho():'',hbWho(),whoIn(BB),whoIn(FB),whoIn(CAR),whoIn(SEA),cgOn('ok'),cgOn('ps')].filter(Boolean).join(', ');$('gdot').hidden=!w;$('bGame').title='Mini oyun'+(w?' · '+w+' oyunda':'')}
 function gBoard(box,P,me,txt){box.textContent='';const Q=P.slice();Q[ME]=me;const ids=[];for(let k=0;k<MAXP;k++)if(k===ME||PON[k])ids.push(k);
  const mx=Math.max(...ids.map(k=>Q[k].s)),lead=ids.filter(k=>Q[k].s===mx).length===1;
  ids.forEach(k=>{const p=Q[k],r=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');r.className='gr';
@@ -2014,10 +2020,11 @@ CGH.ok=OK;CGH.ps=PS;
 /* ===== oyun içindeyken gelen mesajlar: üstten bildirim, dokununca yanıtlanır ===== */
 let gnEl=null,gnT=0;
 function gnHide(){clearTimeout(gnT);if(gnEl){gnEl.remove();gnEl=null}}
-function gNotify(d){if($('gm').hidden)return;gnHide();
+function gNotify(d){if($('gm').hidden&&(!$('mo')||$('mo').hidden))return;gnHide();
  const h=+d.dataset.h,s=String(d.dataset.sn||'').slice(0,100),rid=d.dataset.id;
  const e=document.createElement('div');e.className='gn';e.setAttribute('role','alert');
- e.innerHTML='<div class="gnr"><span class="gna">'+cgE(PE[h]||'💬')+'</span><div class="gnt"><b>'+cgE(N(h))+'</b><span>'+cgE(s)+'</span></div><small>şimdi</small></div><div class="gnx" hidden><input maxlength="1000" placeholder="Yanıtla…" aria-label="Yanıt"><button>Gönder</button></div>';
+ const rdc=/:rd[bg]/i.test(PN[h])&&(h===0||BDG[h])?(/:rdg/i.test(PN[h])?'rd g':'rd'):'';
+ e.innerHTML='<div class="gnr"><span class="gna">'+(rdc?'<i class="'+rdc+'" role="img" aria-label="Yönetici"><i class="bdg"></i></i>':cgE(PE[h]||'💬'))+'</span><div class="gnt"><b>'+cgE(N(h))+'</b><span>'+cgE(s)+'</span></div><small>şimdi</small></div><div class="gnx" hidden><input maxlength="1000" placeholder="Yanıtla…" aria-label="Yanıt"><button>Gönder</button></div>';
  document.body.append(e);gnEl=e;
  const row=e.querySelector('.gnr'),box=e.querySelector('.gnx'),inp=e.querySelector('input'),btn=e.querySelector('button');
  const arm=()=>{clearTimeout(gnT);gnT=setTimeout(gnHide,box.hidden?6000:12000)};arm();
@@ -2034,27 +2041,38 @@ function gNotify(d){if($('gm').hidden)return;gnHide();
  e.addEventListener('pointerup',()=>{y0=null})}
 
 /* ===== YÖNETİCİ: yetkiyi yalnızca kurucu, kişi menüsünden verir ===== */
-function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0,d:ADM.slice()},k)}
-function admGrant(k){if(!isHost||!(k>=1&&k<MAXP)||!PON[k])return;ADM[k]=ADM[k]?0:1;
+var SUP=[0,0,0,0],ADMSUP=false; /* :rdg / :rdb = kurtarıcı */
+function supCheck(k){const on=isSup(PN[k])?1:0;if(!isHost||on===SUP[k])return;SUP[k]=on;ADM[k]=on;if(on)MUTE[k]=0;
+ send({t:'adm',a:on?'ok':'off'},k);log('🛡️ '+N(k)+(on?' kurtarıcı olarak tam yetki aldı':' artık kurtarıcı değil'));admPush()}
+function admPush(){for(let k=1;k<MAXP;k++)if(ADM[k]&&conns[k]&&conns[k].open)send({t:'adm',a:'st',m:MUTE.slice(),l:vlock?1:0,d:ADM.slice(),s:SUP[k]},k)}
+function admGrant(k){if(!isHost||!(k>=1&&k<MAXP)||!PON[k]||SUP[k])return;ADM[k]=ADM[k]?0:1;
  send({t:'adm',a:ADM[k]?'ok':'off'},k);log('🛡️ '+N(k)+(ADM[k]?' yönetici oldu':' artık yönetici değil'));admPush();roster()}
+let newBusy=false;
+async function supNewLink(){if(newBusy)return;newBusy=true;const n=rid();try{await loadHostKey(true);
+ for(let k=1;k<MAXP;k++)if(SUP[k])send({t:'adm',a:'go',h:linkFor(n).split('#')[1]},k);
+ setTimeout(()=>{setLock(false);lockSave();newRoom(n,true);newBusy=false},800)}catch(e){newBusy=false}}
 function admRecv(m){
  if(isHost){const k=m.f;if(!Number.isInteger(k)||k<1||k>=MAXP||typeof m.a!=='string')return;
   if(!ADM[k])return;
   if(m.a==='load'){if(okSrc(m.id)){sugClear();load(m.id,0,true);send({t:'load',id:m.id,time:0,p:true});log('Video açıldı ('+N(k)+' · yönetici)')}}
   else if(m.a==='pp'){if(playing)cmd('pauseVideo');else cmd('playVideo')}
   else if(m.a==='lock'){setLock(!vlock);lockSave();log(vlock?'Kilitlendi ('+N(k)+' · yönetici)':'Kilit açıldı ('+N(k)+' · yönetici)');admPush()}
-  else if(m.a==='mute'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){muteToggle(t);admPush()}}
-  else if(m.a==='kick'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){if(ADM[t])send({t:'adm',a:'no',r:'Başka bir yöneticiyi atamazsın.'},k);else{kick(t,k);admPush()}}}
+  else if(m.a==='mute'){const t=m.k;if(Number.isInteger(t)&&t>=(SUP[k]?0:1)&&t<MAXP&&t!==k&&PON[t]&&(SUP[k]||!SUP[t])){muteToggle(t);admPush()}}
+  else if(m.a==='new'){if(SUP[k])supNewLink()}
+  else if(m.a==='grant'){if(SUP[k]&&m.k!==k)admGrant(m.k)}
+  else if(m.a==='kick'){const t=m.k;if(Number.isInteger(t)&&t>=1&&t<MAXP&&t!==k&&PON[t]){if(ADM[t]&&!SUP[k])send({t:'adm',a:'no',r:'Başka bir yöneticiyi atamazsın.'},k);else{kick(t,k);admPush()}}}
   return}
  if(m.f!==0)return;
  if(m.a==='ok')admSet(true);
  else if(m.a==='off')admSet(false);
- else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);for(let i=0;i<MAXP;i++)AADM[i]=m.d&&m.d[i]?1:0;chips()}
+ else if(ADMOK&&m.a==='st'){for(let k=0;k<MAXP;k++)AMUTE[k]=m.m&&m.m[k]?1:0;setLock(!!m.l);for(let i=0;i<MAXP;i++)AADM[i]=m.d&&m.d[i]?1:0;ADMSUP=!!m.s;$('bNewS').hidden=!ADMSUP;chips()}
+ else if(m.a==='go'){if(/^r=[\w-]+(&k=[\w-]{87})?$/.test(m.h)){location.hash=m.h;location.reload()}}
  else if(m.a==='no')admMsg(String(m.r||'Olmadı').slice(0,80))}
 function admMsg(t){log(t)}
 function admSet(on){if(ADMOK===!!on)return;ADMOK=!!on;document.body.classList.toggle('admin',ADMOK);
  if(ADMOK){log('🛡️ Yönetici modu açıldı: video açma, oynat/durdur, kilitleme ve sessize alma sende.')}
- else{AMUTE=[0,0,0,0];chips()}}
+ else{AMUTE=[0,0,0,0];ADMSUP=false;$('bNewS').hidden=true;chips()}}
+$('bNewS').onclick=()=>{if(ADMSUP&&confirm('Eski davet linki iptal olur. Devam?'))send({t:'adm',a:'new'})};
 $('bAP').onclick=()=>{if(ADMOK)send({t:'adm',a:'pp'})};
 if(isHost)setInterval(()=>{for(let k=1;k<MAXP;k++)if(ADM[k]&&!PON[k])ADM[k]=0;if(ADM.some(Boolean))admPush()},3000);
 
@@ -2160,7 +2178,7 @@ function kick(k,by){
  const who=N(k)+' '+PE[k],byTxt=by?' ('+N(by)+' · yönetici)':'';
  banAdd(toks[k]);
  if(c){try{c.send({t:'kick'})}catch(e){}}
- conns[k]=null;toks[k]=null;ADM[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;setLock(true);lockSave();
+ conns[k]=null;toks[k]=null;ADM[k]=0;SUP[k]=0;MUTE[k]=0;PD[k]='';PN[k]=dName(k);PE[k]=DEMO[k];lastLeftS[k]=0;PON[k]=0;setLock(true);lockSave();
  if(c)setTimeout(()=>{try{c.close()}catch(e){}},700);
  try{sugDropFrom(k)}catch(e){}
  roster();hostStat();log('🚪 '+who+' odadan atıldı'+byTxt+'. Oda kilitlendi; yeni kişi almak için kilidi aç.');
@@ -2177,27 +2195,29 @@ function kickClose(){
  const d=document.createElement('div');d.id='kicked';d.setAttribute('role','alertdialog');
  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px';
  d.textContent='🚪 Bu odadan çıkarıldın. 30 dakika boyunca tekrar giremezsin.';
+ const kb=document.createElement('button');kb.className='alt';kb.textContent='Kurtarıcı girişi';kb.style.cssText='position:absolute;bottom:40px';
+ kb.onclick=()=>{const v=(prompt('Adını kurtarıcı koduyla yaz')||'').trim();if(!isSup(v))return;try{localStorage.setItem('bi_name',cleanName(v))}catch(e){}location.reload()};d.append(kb);
  document.body.appendChild(d)}
 function gotKick(m){kicked=true;full=true;kickClose();ADMOK&&admSet(false);ui(false);status('odadan çıkarıldın');$('retryBar').hidden=true;PV=null;pollDraw();
  log(m.b?'🚪 Bu odadan atılmıştın; bir süre tekrar giremezsin.':'🚪 Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.');
  setTimeout(()=>{if(conn){const o=conn;conn=null;try{o.close()}catch(e){}}for(let i=0;i<MAXP;i++)PON[i]=0;pChange()},300)}
 /* kişi menüsü (sessize al / at) */
 var UMK=0,UMC=0,UMN='';
-function openUm(k){if(!(isHost||ADMOK)||!(k>=1&&k<MAXP)||!PON[k])return;UMK=k;UMC=0;UMN=PN[k];umDraw();$('um').hidden=false}
+function openUm(k){if(!(isHost||ADMOK)||!(k>=(ADMSUP?0:1)&&k<MAXP)||!PON[k])return;UMK=k;UMC=0;UMN=PN[k];umDraw();$('um').hidden=false}
 function closeUm(){$('um').hidden=true;UMC=0}
 function umDraw(){const k=UMK,mt=isHost?MUTE[k]:AMUTE[k];
  $('umT').innerHTML=cgE(N(k)+' '+PE[k]);
- $('umAdm').hidden=!isHost;$('umAdm').textContent=ADM[k]?'🛡️ Yöneticiliği kaldır':'🛡️ Yönetici yap';
+ $('umAdm').hidden=!(isHost||ADMSUP)||k===0;$('umAdm').textContent=(isHost?ADM[k]:AADM[k])?'🛡️ Yöneticiliği kaldır':'🛡️ Yönetici yap';
  $('umMute').textContent=mt?'🔊 Sessizden çıkar':'🔇 Mesaj ve önerilerini sessize al';
- const noKick=!isHost&&AADM[k];$('umKick').hidden=!!noKick;
+ const noKick=!isHost&&(k===0||(AADM[k]&&!ADMSUP));$('umKick').hidden=!!noKick;
  $('umKick').textContent=UMC?'⚠️ Emin misin? Evet, odadan at':'🚪 Odadan at';
  $('umKick').className=UMC?'dng':'alt';
- $('umP').textContent=noKick?'Bu kişi yönetici, atılamaz.':'Atılan kişi 30 dakika giremez, oda da kilitlenir.'}
+ $('umP').textContent=noKick?(k===0?'Kurucu odadan atılamaz.':'Bu kişi yönetici, atılamaz.'):'Atılan kişi 30 dakika giremez, oda da kilitlenir.'}
 function umRefresh(){if($('um').hidden)return;if(!(isHost||ADMOK)||!PON[UMK]||PN[UMK]!==UMN)closeUm();else umDraw()}
 $('umMute').onclick=()=>{const k=UMK;closeUm();muteToggle(k)};
 $('umKick').onclick=()=>{if(!UMC){UMC=1;umDraw();return}
  const k=UMK;closeUm();if(isHost)kick(k);else if(ADMOK)send({t:'adm',a:'kick',k})};
-$('umAdm').onclick=()=>{const k=UMK;closeUm();admGrant(k)};
+$('umAdm').onclick=()=>{const k=UMK;closeUm();if(isHost)admGrant(k);else if(ADMSUP)send({t:'adm',a:'grant',k})};
 $('umX').onclick=closeUm;$('um').onclick=e=>{if(e.target===$('um'))closeUm()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('um').hidden)closeUm()});
 </script>
@@ -2451,12 +2471,13 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
  function openNd(){const lk=!isHost&&ADMOK;pick=isHost?myEmo:PEB[ME];mark();$('ndLock').hidden=!lk;[...grid.children].forEach(b=>b.disabled=lk);inp.value=myName;nd.hidden=false;setTimeout(()=>inp.focus(),50)}
  function closeNd(){nd.hidden=true;if(window.legalBanner)window.legalBanner();if(window.legalRefresh)window.legalRefresh()}
  function saveNd(){
+  const onceki=isSup(myName);
   myName=cleanName(inp.value);
   if(isHost){myEmo=pick;PEB[0]=pick&&pick!=='@'?pick:DEMO[0];BDG[0]=pick==='@'?1:0;try{pick?localStorage.setItem('bi_emo_h',pick):localStorage.removeItem('bi_emo_h')}catch(e){}}
   else if(!ADMOK){myEmo=pick||DEMO[ME];PEB[ME]=myEmo;try{localStorage.setItem('bi_emo',myEmo)}catch(e){}}
   try{if(myName){localStorage.setItem('bi_name',myName);localStorage.removeItem('bi_name_skip')}else localStorage.removeItem('bi_name')}catch(e){}
   PN[ME]=myName||dName(ME);
-  if(isHost)roster();else send({t:'name',n:myName,e:myEmo});chips();closeNd()}
+  if(isHost)roster();else send({t:'name',n:myName,e:myEmo});chips();closeNd();if(!isHost&&!onceki&&isSup(myName))location.reload()}
  $('ndOk').onclick=saveNd;
  $('ndSkip').onclick=()=>{try{localStorage.setItem('bi_name_skip','1')}catch(e){}closeNd()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')saveNd();else if(e.key==='Escape')$('ndSkip').click()});
@@ -2776,13 +2797,14 @@ $('mlD').onclick=walk})();
 </div>
 <script>
 (()=>{const q=i=>document.getElementById(i),c=q('moc').getContext('2d'),G=['maze','blok','yilan'],NM={maze:'Labirent',blok:'Bloklar',yilan:'Yılan'};
-let tab='maze',S,run=0,raf,last=0,R={},rt='maze';
+let tab='maze',S,run=0,raf,last=0,R={},rt='maze',MOW=new Set();
+window.morWho=()=>[...MOW].filter(k=>k!==ME&&PON[k]).map(k=>N(k)).join(', ');
 try{R=JSON.parse(localStorage.getItem('mor_rec'))||{}}catch(e){}
 const me=()=>String(N(ME)).slice(0,24),save=()=>{try{localStorage.setItem('mor_rec',JSON.stringify(R))}catch(e){}};
 function put(g,n,v){v=Math.min(999999,Math.floor(+v)||0);R[g]=R[g]||{};if(v>(R[g][n]||0)){R[g][n]=v;save()}}
 const mine=()=>Object.fromEntries(G.map(g=>[g,(R[g]||{})[me()]||0]));
-const share=ask=>{try{send({t:'mor',b:mine(),ask,f:ME})}catch(e){}};
-window.morNet=m=>{if(m.f===ME||!m.b)return;G.forEach(g=>put(g,String(N(m.f)).slice(0,24),m.b[g]));if(m.ask)share(0);if(tab==='rec')board()};
+const share=ask=>{try{send({t:'mor',b:mine(),on:!q('mo').hidden,ask,f:ME})}catch(e){}};
+window.morNet=m=>{if(m.f===ME)return;if(typeof m.on==='boolean'){if(m.on)MOW.add(m.f);else MOW.delete(m.f);try{gdotUp()}catch(e){}try{glabels()}catch(e){}}if(m.b)G.forEach(g=>put(g,String(N(m.f)).slice(0,24),m.b[g]));if(m.ask)share(0);if(tab==='rec')board()};
 function nameCell(n){for(let k=0;k<MAXP;k++)if(PON[k]&&N(k)===n)return nm(k);const s=document.createElement('span');s.textContent=n;return s}
 function board(){const L=q('mol');L.textContent='';const h=document.createElement('div');h.className='moseg';G.forEach(g=>{const b=document.createElement('button');b.textContent=NM[g];b.className=g===rt?'on':'';b.onclick=()=>{rt=g;board()};h.append(b)});L.append(h);
 const A=Object.entries(R[rt]||{}).sort((a,b)=>b[1]-a[1]).slice(0,10);
@@ -2829,7 +2851,8 @@ r(B,x+19,y-8,15,16);r(F,x+20,y-7,13,14);[20,29].forEach(i=>{r(B,x+i,y-12,5,5);r(
 for(let i=0;i<6;i++)r('#e6d6ff',(i*23+120-(t/8|0)%120)%120,62+i%2*5,8,1);
 a.fillStyle='#fff';a.font='bold 10px monospace';a.textAlign='center';a.fillText('MOR ARCADE',60,14);requestAnimationFrame(f)})(t0)}
 window.morOpen=()=>{q('mo').hidden=false;show('maze');intro();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);share(1)};
-function close(){show('rec');q('mo').hidden=true;cancelAnimationFrame(raf)}
+function close(){show('rec');q('mo').hidden=true;cancelAnimationFrame(raf);share(0)}
+setInterval(()=>{if(!q('mo').hidden)share(0)},5000);
 q('mox').onclick=close;q('moi').onclick=()=>q('moi').hidden=true;
 q('mot').onclick=e=>{const t=e.target.dataset.t;if(t)show(t)};
 q('mos').onclick=()=>{if(S.over)reset();run=!run;q('mos').textContent=run?'❚❚ Durak':'▶ Devam'};
