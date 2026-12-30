@@ -530,7 +530,7 @@ button.dng{background:#c62828;color:#fff;border:0}
     <input type="file" id="file" accept="image/*" style="display:none">
   </section>
 </div>
-<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Beraber%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v87</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"></div><div class="cr">opancial &amp; midlake'in emekleriyle hazırlanmıştır.</div></footer>
+<footer><a class="btn alt" id="bReport" href="mailto:opancial@icloud.com?subject=%C5%9Eik%C3%A2yet%20-%20Beraber%20%C4%B0zle&body=%C5%9Eikayetim%20var%3A%0A%0A">Şikâyet bildir</a><span>© 2026 OP-N Digital · v88</span><nav class="lgl" aria-label="Yasal metinler"><button class="lk" data-lg="aydinlatma">KVKK Aydınlatma</button><button class="lk" data-lg="gizlilik">Gizlilik</button><button class="lk" data-lg="cerez">Çerezler</button><button class="lk" data-lg="kosullar">Kullanım Koşulları</button><button class="lk" data-lg="tercih">Tercihlerim</button></nav><div class="ftx guest-only"></div><div class="cr">opancial &amp; midlake'in emekleriyle hazırlanmıştır.</div></footer>
 </div>
 
 <div id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umT"><div class="box"><h2 id="umT"></h2><p id="umP">Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika giremez, oda da kilitlenir.</p><div class="acts"><button class="alt" id="umMute"></button><button class="alt" id="umKick"></button><button class="alt" id="umAdm"></button><button class="alt" id="umX">Vazgeç</button></div></div></div>
@@ -600,9 +600,9 @@ function chips(){for(let k=0;k<MAXP;k++){const el=$('c'+k),here=k===ME||!!PON[k]
  el.hidden=!here&&!isHost;el.textContent='';el.style.opacity=here?'':'.5';
  if(here){el.append(nm(k));if(me)el.append(' (sen)');if(isHost?MUTE[k]:ADMOK&&AMUTE[k])el.append(' 🔇');if(isHost){const i=k===0?devStr:PD[k];if(i)el.append(' · '+i)}}
  else el.append('Boş · bekleniyor');
- const mu=(isHost||ADMOK)&&!me&&here&&(k>0||ADMSUP),act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:mu?()=>openUm(k):null;
- el.classList.toggle('own',me);el.classList.toggle('mut',mu);el.tabIndex=act?0:-1;if(act)el.setAttribute('role','button');else el.removeAttribute('role');
- el.title=me?'Adını ve emojini değiştir':mu?'Sessize al veya odadan at':'';
+ const mu=(isHost||ADMOK)&&!me&&here&&(k>0||ADMSUP),act=me?()=>{if(window.openNameDialog)window.openNameDialog()}:here?()=>window.openPm(k):null;
+ el.classList.toggle('own',me);el.classList.toggle('mut',!me&&here);el.tabIndex=act?0:-1;if(act)el.setAttribute('role','button');else el.removeAttribute('role');
+ el.title=me?'Adını ve emojini değiştir':here?'Fısılda veya oyuna davet et':'';
  el.onclick=act;
  el.onkeydown=act?e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}:null}
  try{umRefresh()}catch(e){}}
@@ -694,7 +694,7 @@ function send(o,to){
  if(isHost){let ok=false;for(let k=1;k<MAXP;k++){const c=conns[k];if(c&&c.open&&(to===undefined||to===k)){try{c.send(o);ok=true}catch(e){}}}return ok}
  if(conn&&conn.open){conn.send(o);return true}return false}
 const RELAY=new Set(['typ','chat','imgc','edit','rx','bb','fb','car','sea','kule','mor']);
-const MT=new Set(['typ','chat','imgc','edit','rx','sug','pv','stk']);
+const MT=new Set(['wsp','inv','typ','chat','imgc','edit','rx','sug','pv','stk']);
 function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;if(k===0)log(MUTE[0]?'Kurtarıcı seni sessize aldı: mesajların gönderilmiyor':'Kurtarıcı seni sessizden çıkardı');else send({t:'mute',on:MUTE[k]},k);if(k!==0)log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
 function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PEB[0]=myEmo&&myEmo!=='@'?myEmo:DEMO[0];BDG[0]=myEmo==='@'?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
@@ -1204,7 +1204,8 @@ let asm={};
 function recv(m){
  if(kicked||!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
- if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);supCheck(m.f);roster()}return}
+ if(t==='wsp'||t==='inv'){window.pmRecv(m);return}
+  if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);supCheck(m.f);roster()}return}
  if(t==='slot'){lockTries=0;fullTries=0;const sw=!!(conn&&conn.sw);if(ADMOK&&!sw)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status(conn&&conn.mq?'bağlı (yedek hat)':'bağlı',true);ui(true);if(!sw)log('Bağlandınız! 🎉')}return}
  if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
@@ -2259,6 +2260,56 @@ $('umKick').onclick=()=>{if(!UMC){UMC=1;umDraw();return}
 $('umAdm').onclick=()=>{const k=UMK;closeUm();if(isHost)admGrant(k);else if(ADMSUP)send({t:'adm',a:'grant',k})};
 $('umX').onclick=closeUm;$('um').onclick=e=>{if(e.target===$('um'))closeUm()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('um').hidden)closeUm()});
+</script>
+<style>
+#pm{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+#pm[hidden],#pmT[hidden]{display:none}
+.pmb{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;width:min(340px,100%);display:grid;gap:10px;box-sizing:border-box}
+.pmb input,.pmb select{width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+.pmr{display:flex;gap:8px}
+#pmT{position:fixed;z-index:135;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:390px;margin:auto;background:var(--card);border:1px solid var(--ac);border-radius:16px;padding:12px;display:grid;gap:8px;overflow-wrap:anywhere}
+#log .wsp{border:1px dashed var(--ac);font-style:italic}
+.m .nm{cursor:pointer}
+</style>
+<div id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmH"><div class="pmb"><b id="pmH"></b>
+<div class="pmr"><input id="pmIn" maxlength="500" placeholder="Fısılda..." aria-label="Fısıltı"><button id="pmW">🤫</button></div>
+<div class="pmr"><select id="pmG" aria-label="Oyun"></select><button id="pmI">Davet et</button></div>
+<button class="alt" id="pmM">🛡️ Sessize al / at</button><button class="alt" id="pmX">Kapat</button></div></div>
+<div id="pmT" hidden role="alert"></div>
+<script>
+(()=>{
+let K=0,KN='',tt=0;const last={},G={};
+document.querySelectorAll('#gmenu [data-g]').forEach(b=>{const c=b.children[1],n=(c&&c.firstChild?c.firstChild.textContent:b.dataset.g).trim();G[b.dataset.g]=n;$('pmG').add(new Option(n,b.dataset.g))});
+const close=()=>{$('pm').hidden=true};
+window.openPm=k=>{if(k===ME||!PON[k])return;K=k;KN=PN[k];$('pmH').textContent=N(k);$('pmIn').value='';$('pmM').hidden=!((isHost||ADMOK)&&(k>0||ADMSUP));$('pm').hidden=false};
+const post=o=>{if(!PON[K]||PN[K]!==KN){log('Bu kişi odadan ayrıldı');return false}
+ if(isHost&&MUTE[0]){log('Sessizdesin, gönderilemedi');return false}
+ o.to=K;const ok=send(o,isHost?K:undefined);if(!ok)log('Gönderilemedi: bağlantı yok');return ok};
+function line(head,text,from){const d=document.createElement('div');d.className='m wsp'+(from===undefined?' me':'');
+ const h=document.createElement('div'),t=document.createElement('div');h.className='nm';h.textContent=head;t.textContent=text;d.append(h,t);
+ if(from!==undefined)h.onclick=()=>openPm(from);add(d)}
+function toast(text,btns){const e=$('pmT');clearTimeout(tt);e.textContent=text;const r=document.createElement('div');r.className='pmr';
+ btns.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{e.hidden=true;if(f)f()};r.append(b)});
+ e.append(r);e.hidden=false;tt=setTimeout(()=>{e.hidden=true},20000)}
+function play(g){const b=document.querySelector('#gmenu [data-g="'+g+'"]');if(!b)return;if(!$('gm').hidden)gstop();$('gm').hidden=false;gShow('menu');b.click()}
+function whisper(){const x=$('pmIn').value.trim();if(!x)return;if(MOD(x)){log(BLOCKED);return}
+ if(post({t:'wsp',x}))line('🤫 Sen → '+N(K),x);close()}
+$('pmW').onclick=whisper;$('pmIn').onkeydown=e=>{if(e.key==='Enter')whisper()};
+$('pmI').onclick=()=>{const g=$('pmG').value;if(post({t:'inv',g})){log('🎮 '+N(K)+' kişisine '+G[g]+' daveti gönderildi');close();play(g)}else close()};
+$('pmM').onclick=()=>{close();openUm(K)};$('pmX').onclick=close;$('pm').onclick=e=>{if(e.target===$('pm'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+window.pmRecv=m=>{const f=m.f||0,to=m.to;
+ if(!Number.isInteger(to)||to<0||to>=MAXP||to===f)return;
+ if(to!==ME){if(isHost)send(m,to);return}
+ if(m.t==='wsp'){const x=String(m.x||'').slice(0,500);if(!x||MOD(x))return;line('🤫 '+N(f)+' sana fısıldadı',x,f);
+  if(!$('gm').hidden||($('mo')&&!$('mo').hidden))toast('🤫 '+N(f)+': '+x,[['Yanıtla',()=>openPm(f)],['Kapat']]);return}
+ if(!Object.prototype.hasOwnProperty.call(G,m.g)||Date.now()-(last[f]||0)<3000)return;last[f]=Date.now();
+ const reply=a=>{K=f;KN=PN[f];post({t:'inv',g:m.g,a})};
+ if(m.a===1)toast('✅ '+N(f)+' davetini kabul etti: '+G[m.g],[['Oyuna git',()=>play(m.g)],['Kapat']]);
+ else if(m.a===0)log(N(f)+' oyun davetini reddetti');
+ else toast('🎮 '+N(f)+' seni '+G[m.g]+' oynamaya davet ediyor',[['Katıl',()=>{reply(1);play(m.g)}],['Reddet',()=>reply(0)]])};
+$('log').addEventListener('click',e=>{const n=e.target.closest('.m:not(.wsp) > .nm');if(n)openPm(+n.parentNode.dataset.h)});
+})();
 </script>
 <script>
 /* ===== YASAL METİNLER · KVKK · ÇEREZ · KONUM RIZASI ===== */
