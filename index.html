@@ -526,7 +526,7 @@ button.dng{background:#c62828;color:#fff;border:0}
 </div>
 
 <div id="um" hidden role="dialog" aria-modal="true" aria-labelledby="umT"><div class="box"><h2 id="umT"></h2><p id="umP">Bu kişiyi sessize alabilir veya odadan atabilirsin. Atılan kişi 30 dakika giremez, oda da kilitlenir.</p><div class="acts"><button class="alt" id="umMute"></button><button class="alt" id="umKick"></button><button class="alt" id="umAdm"></button><button class="alt" id="umX">Vazgeç</button></div></div></div>
-<div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ve emojin</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişilere gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="25" autocomplete="nickname" placeholder="Adın veya takma adın"><p class="mu" id="ndLock" hidden style="margin:0 0 8px">🔒 Yönetici olduğun için adının yanında yönetici logosu görünür ve değiştirilemez. Yönetici olmazsan emojin geri gelir.</p><div id="ndEmo" role="group" aria-label="Emoji seç"></div><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
+<div id="nd" hidden role="dialog" aria-modal="true" aria-labelledby="ndT"><div class="box"><h2 id="ndT">👋 Adın ve emojin</h2><p>Hesap açmana gerek yok. Yazdığın ad sohbette ve oyunlarda görünür; yalnızca odadaki diğer kişilere gösterilir ve cihazında saklanır. Boş bırakırsan “Kurucu” veya “İzleyici” olarak görünürsün.</p><input id="ndIn" maxlength="48" autocomplete="nickname" placeholder="Adın veya takma adın"><p class="mu" id="ndLock" hidden style="margin:0 0 8px">🔒 Yönetici olduğun için adının yanında yönetici logosu görünür ve değiştirilemez. Yönetici olmazsan emojin geri gelir.</p><div id="ndEmo" role="group" aria-label="Emoji seç"></div><div class="acts"><button class="alt" id="ndSkip">Şimdi değil</button><button id="ndOk">Kaydet</button></div></div></div>
 <div id="lg" hidden role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lgb"><div class="lgh"><b id="lgT"></b><button class="alt" id="lgX" aria-label="Kapat">✕ Kapat</button></div><div class="lgt" id="lgt" role="tablist"></div><div class="lgc" id="lgC" tabindex="0"></div></div></div>
 <div id="lc" hidden role="dialog" aria-modal="true" aria-labelledby="lcT"><div class="box"><h2 id="lcT">📍 Konum izni (açık rıza)</h2><p>Hava durumunu ve yağmur efektini göstermek için cihazının yaklaşık konumu (yaklaşık 1 km hassasiyetle) Open-Meteo hava durumu servisine gönderilir. Konumun bizde saklanmaz. İzin vermezsen yalnızca hava durumu çalışmaz, diğer her şey aynen çalışır. İznini istediğin zaman <b>Tercihlerim</b> bölümünden geri alabilirsin.</p><p><button class="il" id="lcMore">Açık rıza metnini oku</button></p><div class="acts"><button class="alt" id="lcNo">Vazgeç</button><button id="lcYes">İzin veriyorum</button></div></div></div>
 <div id="cb" hidden role="region" aria-label="Bilgilendirme"><div class="box"><p>Beraber İzle’yi kullanarak <button class="il" data-lg="kosullar">Kullanım Koşulları</button>’nı kabul etmiş olursun. Mesajların ve fotoğrafların bizim sunucumuzda saklanmaz; bağlantının kurulması için üçüncü taraf teknik servisler kullanılır (ayrıntılar: <button class="il" data-lg="aydinlatma">KVKK Aydınlatma Metni</button>). Reklam veya takip çerezi yoktur, konumun yalnızca sen izin verirsen kullanılır. <button class="il" data-lg="cerez">Çerez Politikası</button></p><div class="acts"><button class="alt" id="cbMore">Metinleri oku</button><button id="cbOk">Kabul ediyorum</button></div></div></div>
@@ -540,10 +540,44 @@ document.body.classList.add(isHost?'host':'guest');if(isHost){const t=document.g
 const MAXP=4;const MUTE=[0,0,0,0];let ME=isHost?0:1;const dName=i=>i===0?'Kurucu':i===1?'İzleyici':'İzleyici '+i;const DEMO=['🎬','🍿','🍿','🍿'];const BADGE='\u{1F6E1}\uFE0F';const BADGE_INNER='<path d="M511 135C440 205 330 245 195 252C186 420 220 570 305 695C360 778 432 840 511 887C590 840 662 778 717 695C802 570 836 420 827 252C692 245 582 205 511 135Z" fill="#f4b93a" stroke="#28334a" stroke-width="26" stroke-linejoin="round"/><path d="M345 507L437 591L688 346L725 384L437 672L306 545Z" fill="#aec4de" stroke="#28334a" stroke-width="24" stroke-linejoin="round"/>';
 try{document.documentElement.style.setProperty('--bdgimg','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 110 690 800">'+BADGE_INNER+'</svg>')+'")')}catch(e){}
 const PN=[0,1,2,3].map(dName),PEB=DEMO.slice(),BDG=[0,0,0,0],PE=new Proxy(PEB,{get:(t,p)=>(typeof p==='string'&&/^[0-3]$/.test(p)&&BDG[+p])?BADGE:t[p]}),PD=['','','',''],PON=[1,0,0,0];const N=i=>PN[i]?PN[i].replace(/:rd[bg]/gi,'').replace(/\s+/g,' ').trim()||dName(i):'?';
-const cleanName=v=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\u{1F6E1}\uFE0F?/gu,'').replace(/\s+/g,' ').trim().slice(0,/:rd[bg]/i.test(v)?25:20);
+/* kurtarıcı doğrulaması: kodlar dosyada YOK. Burada açık anahtar ve kodla şifrelenmiş imza anahtarı var. */
+const RK={"pub":"BIceJxJwW3ygkhagpp8yIShNEAGsyj_9nNBSlNt6sBKIvDoXSFlXmPZahdmt5xMNRbBhW8PGGF8kcdOPcZnwp6Y","salt":"G7DMFO0bTc0rht4t1YgDAQ","iv":"iGUHgbVpOmxLYdo6","priv":"ncFWDrXz-6A6StqWJXKuMJDZdAW5WAuyIha_tN9a5RFs_lKLUfZtAOV7jOkZk_4agzLw2h46GiyZ3v8d-Oh7sawpziSIzo9FIGti5-PT62LxLBInzomloCmPqiUDbCySMSJ79FP5AhYGCdVvBauro0gW-aAj35jcElP0LqiKzFOtPXOIoUP9G9Wdu9WPDle9a7h9vapu4JmcQQ"},EA={name:'ECDSA',namedCurve:'P-256'},EH={name:'ECDSA',hash:'SHA-256'};
+const u64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),s64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),enc=s=>new TextEncoder().encode(s);
+let myRole='',myPriv=null,myProof=null;
+const mark=r=>r?':rd'+r:'';
+async function unlock(code){
+ if(!code)return null;
+ const base=await crypto.subtle.importKey('raw',enc(code),'PBKDF2',false,['deriveKey']);
+ try{const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u64(RK.salt),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:u64(RK.iv)},k,u64(RK.priv));
+  return await crypto.subtle.importKey('pkcs8',raw,EA,false,['sign'])}catch(e){return null}}
+/* karakter seçimi: kız ya da erkek */
+function pickRole(){return new Promise(done=>{const d=document.createElement('div');d.setAttribute('role','dialog');d.setAttribute('aria-label','Karakterini seç');
+ d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px';
+ const box=document.createElement('div');box.className='card';box.style.textAlign='center';
+ const h=document.createElement('p');h.textContent='Karakterini seç';h.style.cssText='margin:0 0 12px;font-weight:600';
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:12px';
+ for(const [r,ad] of [['g','Kız'],['b','Erkek']]){const x=document.createElement('button');x.type='button';x.className='alt';x.style.cssText='flex-direction:column;width:120px;padding:12px';
+  const i=document.createElement('i');i.className=r==='g'?'rd g':'rd';i.style.cssText='font-size:56px;margin:0';
+  x.append(i,ad);x.onclick=()=>{d.remove();done(r)};row.append(x)}
+ box.append(h,row);d.append(box);document.body.append(d);row.firstChild.focus()})}
+/* imza bu odaya, bu cihaza ve bu ana bağlıdır: başka yerde işe yaramaz */
+async function makeProof(){if(!myPriv||!room){myProof=null;return}
+ const t=Date.now();myProof={r:myRole,t,s:s64(await crypto.subtle.sign(EH,myPriv,enc(['bi1',room,myTok,t,myRole].join('|'))))}}
+async function checkProof(p,tok){try{
+ if(!p||(p.r!=='g'&&p.r!=='b')||typeof p.s!=='string'||!tok||!(Math.abs(Date.now()-p.t)<6e5))return '';
+ const k=await crypto.subtle.importKey('raw',u64(RK.pub),EA,false,['verify']);
+ return await crypto.subtle.verify(EH,k,u64(p.s),enc(['bi1',hostId,tok,p.t,p.r].join('|')))?p.r:''}catch(e){return ''}}
+async function useCode(code,saved){const priv=await unlock(code);if(!priv)return false;const r=saved==='g'||saved==='b'?saved:await pickRole();myRole=r;myPriv=priv;try{localStorage.setItem('bi_code',code);localStorage.setItem('bi_role',r)}catch(e){}await makeProof();return true}
+function dropCode(){myRole='';myPriv=null;myProof=null;try{localStorage.removeItem('bi_code');localStorage.removeItem('bi_role')}catch(e){}}
+const splitName=v=>{v=String(v||'');const i=v.lastIndexOf(':');return i<0?{n:v,c:null}:{n:v.slice(0,i),c:v.slice(i+1).trim().toLowerCase()}};
+const rosterName=v=>{v=String(v||'');const m=v.match(/:rd[bg]$/);return cleanName(v)&&cleanName(m?v.slice(0,-4):v)+(m?m[0]:'')};
+const cleanName=v=>splitName(v).n.replace(/[\u0000-\u001f\u007f<>:]/g,'').replace(/\u{1F6E1}\uFE0F?/gu,'').replace(/\s+/g,' ').trim().slice(0,20);
 const isSup=v=>/:rd[bg]/i.test(String(v||''));
 let myName='';try{myName=cleanName(localStorage.getItem('bi_name'))}catch(e){}
 if(myName)PN[ME]=myName;
+const authReady=(async()=>{let c='',r='';try{c=localStorage.getItem('bi_code')||'';r=localStorage.getItem('bi_role')}catch(e){}if(c&&await useCode(c,r)&&isHost)roster()})().catch(()=>{});
+setInterval(()=>{makeProof().catch(()=>{})},60000);
 const EMOS=['🎬','🍿','😎','🥰','😂','🤩','🥳','😇','🤗','😺','🐶','🦊','🐼','🐰','🐻','🐸','🦄','🐧','🌸','🌙','⭐','🔥','💖','🍓','🍕','⚽','🎮','🎧','🚀','👑'];
 const okEmo=(e,def)=>EMOS.includes(e)?e:def;
 let myEmo='';try{myEmo=isHost&&localStorage.getItem('bi_emo_h')==='@'?'@':okEmo(localStorage.getItem(isHost?'bi_emo_h':'bi_emo'),'')}catch(e){}
@@ -689,7 +723,7 @@ const RELAY=new Set(['typ','chat','imgc','edit','rx','bb','fb','kule','mor']);
 const MT=new Set(['wsp','inv','typ','chat','imgc','edit','rx','sug','pv','stk']);
 function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;if(k===0)log(MUTE[0]?'Kurtarıcı seni sessize aldı: mesajların gönderilmiyor':'Kurtarıcı seni sessizden çıkardı');else send({t:'mute',on:MUTE[k]},k);if(k!==0)log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
-function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=myName||dName(0);PEB[0]=myEmo&&myEmo!=='@'?myEmo:DEMO[0];BDG[0]=myEmo==='@'?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
+function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=(myName||dName(0))+mark(myRole);PEB[0]=myEmo&&myEmo!=='@'?myEmo:DEMO[0];BDG[0]=myEmo==='@'?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
  send({t:'roster',n:PN,e:PEB,b:BDG,on:PON});pChange();try{pollCheck()}catch(e){}}
 function hostStat(){const n=PON.slice(1).filter(Boolean).length;status(n?'bağlı ('+(n+1)+'/4 kişi)':'izleyici bekleniyor',n>0)}
 function wire(c,k){
@@ -697,7 +731,7 @@ function wire(c,k){
  const ok=()=>{
   if(host){if(conns[k]!==c)return;send({t:'slot',s:k},k);if(ADM[k])send({t:'adm',a:'ok'},k);roster();hostStat();if(!c.sw)log(N(k)+' bağlandı 🎉');
    if(curId)send({t:'load',id:curId,time:cur,p:playing},k);try{pollSync(k)}catch(e){}}
-  else{if(conn!==c||full)return;seen=Date.now();send({t:'name',n:myName,e:myEmo});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});}
+  else{if(conn!==c||full)return;seen=Date.now();send({t:'name',n:myName,e:myEmo,sk:myProof});send({t:'hi',dev:devStr});send({t:'vs',s:'sayfa v20 açık, bağlandı ('+(conn&&conn.mq?'yedek hat':'doğrudan hat')+')'});}
   if(host)ui(true)};
  c.on('open',ok);
  c.on('data',d=>{
@@ -790,7 +824,7 @@ function mqDial(){
   const c=await mqGet();if(mc.closed)return;mc.cl=c;const gt=R.T+'/g/'+mc.sid;mc.out=R.T+'/h';c.subscribe(gt);
   mc.hh=(topic,m)=>{if(topic!==gt||m.length>200000)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.s===mc.sid&&typeof d.e==='string')mc.take(d.e)};mqH.push(mc.hh);
   const hello=async()=>{if(mc.closed||mc.open)return;
-   const e=await seal(R.K,JSON.stringify({t:Date.now()}),'hello'+mc.sid+p),d=await seal(mc.key,JSON.stringify({tok:myTok,sk:myName}),'tok'+mc.sid);
+   const e=await seal(R.K,JSON.stringify({t:Date.now()}),'hello'+mc.sid+p),d=await seal(mc.key,JSON.stringify({tok:myTok,sk:myProof}),'tok'+mc.sid);
    c.publish(mc.out,JSON.stringify({k:'h',s:mc.sid,p,e,d}));setTimeout(hello,2000)};
   hello()})().catch(()=>{});
  return mc}
@@ -804,7 +838,7 @@ function mqHostStart(accept){
   const onHello=async d=>{
    if(typeof d.p!=='string'||d.p.length!==87||typeof d.e!=='string'||typeof d.d!=='string')return;
    const h=await unseal(R.K,d.e,'hello'+d.s+d.p);if(!(Math.abs(Date.now()-h.t)<6e5))return;
-   const key=await pairKey(priv,d.p,d.s),td=await unseal(key,d.d,'tok'+d.s),tok=String(td.tok||'').slice(0,40),sup=isSup(td.sk);
+   const key=await pairKey(priv,d.p,d.s),td=await unseal(key,d.d,'tok'+d.s),tok=String(td.tok||'').slice(0,40),sup=!!await checkProof(td.sk,tok);
    if(mqTopic!==pub||!/^\w{8,40}$/.test(tok))return;
    let mc=mqReg[tok];
    if(mc&&mc.sid===d.s&&!mc.closed){mc.pub({k:'w'});return}
@@ -836,7 +870,7 @@ function startHost(id,tries){
   const take=()=>{if(conns[k]){const o=conns[k];conns[k]=null;try{o.close()}catch(e){}}conns[k]=c;wire(c,k)};
   /* çalışan yedek hat, yeni doğrudan hat gerçekten açılmadan bırakılmaz */
   if(!c.mq&&conns[k]&&conns[k].mq&&conns[k].open)c.on('open',()=>{if(toks[k]===tok){c.sw=true;take()}});else take()};
- peer.on('connection',c=>{const sk=c.metadata&&c.metadata.sk;if(!sk)return accept(c);c.sup=isSup(sk);accept(c)});mqHostStart(accept);
+ peer.on('connection',c=>{const sk=c.metadata&&c.metadata.sk;if(!sk)return accept(c);checkProof(sk,String(c.metadata.tok||'').slice(0,40)).then(r=>{c.sup=!!r;accept(c)})});mqHostStart(accept);
  peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{
   if(e.type==='unavailable-id'){ /* eski oturum sunucuda temizlenene kadar AYNI linkle tekrar dene */
@@ -850,14 +884,14 @@ function startGuest(){
  peer=hasPeer?new Peer(undefined,{config:ICE}):NOPEER;
  const dial=()=>{if(conn||full||kicked||peer.destroyed)return;
   const direct=hasPeer&&peer.open;
-  if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myName}});wire(conn)}
+  if(direct){conn=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myProof}});wire(conn)}
   setTimeout(()=>{if(full||(conn&&(conn.open||conn.mq)))return;
    const o=conn;conn=null;if(o){try{o.close()}catch(e){}}
    conn=mqDial();wire(conn)},direct?4000:0)};
  guestRedial=()=>{tries=0;max=60;setTimeout(dial,2500)};
  let upg=null;
  setInterval(()=>{if(upg||kicked||full||!conn||!conn.mq||!conn.open||!hasPeer||peer.destroyed||!peer.open)return;
-  const c=upg=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myName}});if(!c){upg=null;return}
+  const c=upg=peer.connect(room,{reliable:true,metadata:{tok:myTok,sk:myProof}});if(!c){upg=null;return}
   c.on('open',()=>{if(!conn||!conn.mq||kicked){c.close();return}const old=conn;conn=c;c.sw=true;wire(c);old.silent=true;old.close()});
   setTimeout(()=>{if(conn!==c){try{c.close()}catch(e){}}upg=null},15000)},20000);
  peer.on('open',dial);setTimeout(()=>{if(!conn)dial()},hasPeer?3000:0);
@@ -875,7 +909,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;lock
  if(!isHost&&peer&&!full){if(peer.destroyed)startGuest();else{if(peer.disconnected){try{peer.reconnect()}catch(e){}}if(!conn&&guestRedial)guestRedial()}}});
 lock();
 if(typeof Peer==='undefined'&&typeof mqtt==='undefined'){status('bağlantı kütüphanesi yüklenemedi (internet veya reklam engelleyici?)');showRetry()}
-else if(room)startGuest();
+else if(room)authReady.then(startGuest);
 else{let id=null;try{id=localStorage.getItem('bi_room2')}catch(e){}
  if(!id||!/^bi[0-9a-f]{24}$/.test(id)){id=rid();try{localStorage.setItem('bi_room2',id)}catch(e){}}
  hostId=id;loadHostKey().then(()=>startHost(id)).catch(()=>status('güvenli anahtar oluşturulamadı (https gerekli)'))}
@@ -1197,9 +1231,9 @@ function recv(m){
  if(kicked||!m||typeof m!=='object')return;seen=Date.now();const t=m.t;if(t==='p')return;
  if(isHost&&MT.has(t)&&MUTE[m.f])return;
  if(t==='wsp'||t==='inv'){window.pmRecv(m);return}
-  if(t==='name'){if(isHost&&m.f>=1){PN[m.f]=cleanName(m.n)||dName(m.f);PEB[m.f]=okEmo(m.e,DEMO[m.f]);supCheck(m.f);roster()}return}
+  if(t==='name'){if(isHost&&m.f>=1){const f=m.f,tk=toks[f];checkProof(m.sk,tk).then(r=>{if(toks[f]!==tk)return;PN[f]=(cleanName(m.n)||dName(f))+mark(r);PEB[f]=okEmo(m.e,DEMO[f]);supCheck(f);roster()})}return}
  if(t==='slot'){lockTries=0;fullTries=0;const sw=!!(conn&&conn.sw);if(ADMOK&&!sw)admSet(false);if(!isHost&&Number.isInteger(m.s)&&m.s>=1&&m.s<MAXP){ME=m.s;PN[ME]=myName||dName(ME);PE[ME]=myEmo||DEMO[ME];PON[ME]=1;chips();$('retryBar').hidden=true;status(conn&&conn.mq?'bağlı (yedek hat)':'bağlı',true);ui(true);if(!sw)log('Bağlandınız! 🎉')}return}
- if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=cleanName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
+ if(t==='roster'){if(isHost)return;for(let k=0;k<MAXP;k++){PN[k]=rosterName(m.n&&m.n[k])||dName(k);PEB[k]=okEmo(m.e&&m.e[k],DEMO[k]);BDG[k]=m.b&&m.b[k]?1:0;PON[k]=m.on&&m.on[k]?1:0}PON[ME]=1;pChange();return}
  if(t==='hi'){if(isHost&&m.f>=1){PD[m.f]=String(m.dev||'').slice(0,60);chips()}return}
  if(t==='chat'){typSet(m.f,false);if(MOD(String(m.x||'').slice(0,1000))){log('🚫 Uygunsuz bir mesaj gizlendi');return}const kalan=komut(String(m.x||'').slice(0,1000));if(kalan)msg(m.f,false,txt(kalan),{id:String(m.i||'').slice(0,20)||undefined,ts:okTs(m.ts),r:okR(m.r),tx:1});return}
  if(t==='stk'&&typeof m.k==='string'&&Object.prototype.hasOwnProperty.call(STK,m.k)){if(isHost)for(let j=1;j<MAXP;j++)if(j!==m.f)send(m,j);
@@ -1976,7 +2010,7 @@ function kickClose(){
  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px';
  d.textContent='🚪 Bu odadan çıkarıldın. 30 dakika boyunca tekrar giremezsin.';
  const kb=document.createElement('button');kb.className='alt';kb.textContent='Kurtarıcı girişi';kb.style.cssText='position:absolute;bottom:40px';
- kb.onclick=()=>{const v=(prompt('Adını kurtarıcı koduyla yaz')||'').trim();if(!isSup(v))return;try{localStorage.setItem('bi_name',cleanName(v))}catch(e){}location.reload()};d.append(kb);
+ kb.onclick=async()=>{const v=splitName((prompt('Adını kurtarıcı koduyla yaz')||'').trim());if(!v.c||!await useCode(v.c))return;try{localStorage.setItem('bi_name',cleanName(v.n))}catch(e){}location.reload()};d.append(kb);
  document.body.appendChild(d)}
 function gotKick(m){kicked=true;full=true;kickClose();ADMOK&&admSet(false);ui(false);status('odadan çıkarıldın');$('retryBar').hidden=true;PV=null;pollDraw();
  log(m.b?'🚪 Bu odadan atılmıştın; bir süre tekrar giremezsin.':'🚪 Kurucu veya yönetici seni odadan çıkardı. 30 dakika boyunca bu odaya tekrar giremezsin.');
@@ -2160,6 +2194,7 @@ cerez:{tab:'Çerezler',title:'Çerez Politikası',html:()=>`
 <li><b>bi_room2</b>: oda sahibinin oda kodu. Davet linkinin aynı kalmasını sağlar.</li>
 <li><b>bi_lock</b>: oda kilitliyken oda sahibinin cihazında oda kodu ve odaya alınmış cihazların kimlik belirteçleri. Kilit açılınca silinir.</li>
  <li><b>bi_ban</b>: oda sahibinin cihazında, odadan atılan kişilerin kimlik belirteci ve engel bitiş zamanı (en çok 30 dakika).</li>
+<li><b>bi_code</b>: yalnızca kurtarıcılarda, girilen kurtarıcı kodu (bi_role: seçilen karakter).</li>
 <li><b>bi_name, bi_name_skip</b>: girdiğin ad ve ad sorusunu geçtiğine dair işaret.</li>
 <li><b>bi_xmas</b>: yılbaşı temasını kapattıysan bu tercih.</li>
 <li><b>bi_color</b>: seçtiğin site rengi.</li>
@@ -2300,14 +2335,15 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
  EMOS.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{pick=e;mark()};grid.append(b)});
  function openNd(){const lk=!isHost&&ADMOK;pick=isHost?myEmo:PEB[ME];mark();$('ndLock').hidden=!lk;[...grid.children].forEach(b=>b.disabled=lk);inp.value=myName;nd.hidden=false;setTimeout(()=>inp.focus(),50)}
  function closeNd(){nd.hidden=true;if(window.legalBanner)window.legalBanner();if(window.legalRefresh)window.legalRefresh()}
- function saveNd(){
-  const onceki=isSup(myName);
+ async function saveNd(){
+  const onceki=!!myRole,kod=splitName(inp.value).c;
+   if(kod===''){dropCode()}else if(kod&&!await useCode(kod)){log('Kod yanlış.');inp.value=cleanName(inp.value);return}
   myName=cleanName(inp.value);
   if(isHost){myEmo=pick;PEB[0]=pick&&pick!=='@'?pick:DEMO[0];BDG[0]=pick==='@'?1:0;try{pick?localStorage.setItem('bi_emo_h',pick):localStorage.removeItem('bi_emo_h')}catch(e){}}
   else if(!ADMOK){myEmo=pick||DEMO[ME];PEB[ME]=myEmo;try{localStorage.setItem('bi_emo',myEmo)}catch(e){}}
   try{if(myName){localStorage.setItem('bi_name',myName);localStorage.removeItem('bi_name_skip')}else localStorage.removeItem('bi_name')}catch(e){}
   PN[ME]=myName||dName(ME);
-  if(isHost)roster();else send({t:'name',n:myName,e:myEmo});chips();closeNd();if(!isHost&&!onceki&&isSup(myName))location.reload()}
+  if(isHost)roster();else send({t:'name',n:myName,e:myEmo,sk:myProof});chips();closeNd();if(!isHost&&!onceki&&myRole)location.reload()}
  $('ndOk').onclick=saveNd;
  $('ndSkip').onclick=()=>{try{localStorage.setItem('bi_name_skip','1')}catch(e){}closeNd()};
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')saveNd();else if(e.key==='Escape')$('ndSkip').click()});
