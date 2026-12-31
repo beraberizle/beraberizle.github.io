@@ -580,8 +580,8 @@ const authReady=(async()=>{let c='',r='';try{c=localStorage.getItem('bi_code')||
 setInterval(()=>{makeProof().catch(()=>{})},60000);
 const EMOS=['🎬','🍿','😎','🥰','😂','🤩','🥳','😇','🤗','😺','🐶','🦊','🐼','🐰','🐻','🐸','🦄','🐧','🌸','🌙','⭐','🔥','💖','🍓','🍕','⚽','🎮','🎧','🚀','👑'];
 const okEmo=(e,def)=>EMOS.includes(e)?e:def;
-let myEmo='';try{myEmo=isHost&&localStorage.getItem('bi_emo_h')==='@'?'@':okEmo(localStorage.getItem(isHost?'bi_emo_h':'bi_emo'),'')}catch(e){}
-if(myEmo==='@')BDG[0]=1;else if(myEmo)PEB[ME]=myEmo;
+let myEmo='';try{myEmo=okEmo(localStorage.getItem(isHost?'bi_emo_h':'bi_emo'),'')}catch(e){}
+if(myEmo)PEB[ME]=myEmo;
 function nm(h){const s=document.createElement('span');if(/:rd[bg]/i.test(PN[h])&&(h===0||BDG[h])){const r=document.createElement('i');r.className=/:rdg/i.test(PN[h])?'rd g':'rd';r.setAttribute('role','img');r.setAttribute('aria-label','Yönetici');const t=document.createElement('i');t.className='bdg';r.append(t);s.append(r)}s.append(N(h)+' ');if(h===0&&BDG[h]&&s.querySelector('.rd'));else if(BDG[h]){const i=document.createElement('i');i.className='bdg';i.setAttribute('role','img');i.setAttribute('aria-label','Yönetici');s.append(i)}else s.append(PEB[h]);return s}
 const base=location.href.split('#')[0];
 /* BURAYI DOLDUR: kendi TURN sunucunun bilgileri (Metered, Cloudflare vb. hesabından). Biçim:
@@ -723,7 +723,7 @@ const RELAY=new Set(['typ','chat','imgc','edit','rx','bb','fb','kule','mor']);
 const MT=new Set(['wsp','inv','typ','chat','imgc','edit','rx','sug','pv','stk']);
 function muteToggle(k){if(!isHost){if(ADMOK)send({t:'adm',a:'mute',k});return}MUTE[k]=MUTE[k]?0:1;if(k===0)log(MUTE[0]?'Kurtarıcı seni sessize aldı: mesajların gönderilmiyor':'Kurtarıcı seni sessizden çıkardı');else send({t:'mute',on:MUTE[k]},k);if(k!==0)log(N(k)+(MUTE[k]?' sessize alındı: mesajları ve önerileri gösterilmiyor':' sessizden çıkarıldı'));chips()}
 function pChange(){try{chips()}catch(e){}try{gRefresh()}catch(e){}try{gdotUp()}catch(e){}try{if(gsel==='menu')glabels()}catch(e){}}
-function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=(myName||dName(0))+mark(myRole);PEB[0]=myEmo&&myEmo!=='@'?myEmo:DEMO[0];BDG[0]=myEmo==='@'?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&ADM[k]?1:0;
+function roster(){PON[0]=1;for(let k=1;k<MAXP;k++)PON[k]=conns[k]&&conns[k].open?1:0;PN[0]=(myName||dName(0))+mark(myRole);PEB[0]=myEmo||DEMO[0];BDG[0]=myRole?1:0;for(let k=1;k<MAXP;k++)BDG[k]=PON[k]&&SUP[k]?1:0;
  send({t:'roster',n:PN,e:PEB,b:BDG,on:PON});pChange();try{pollCheck()}catch(e){}}
 function hostStat(){const n=PON.slice(1).filter(Boolean).length;status(n?'bağlı ('+(n+1)+'/4 kişi)':'izleyici bekleniyor',n>0)}
 function wire(c,k){
@@ -2331,16 +2331,15 @@ window.legalHasLoc=hasLoc;window.legalAskLoc=askLoc;window.legalBanner=showBanne
  let skipped=false;try{skipped=localStorage.getItem('bi_name_skip')==='1'}catch(e){}
  let pick='';const grid=$('ndEmo');
  function mark(){[...grid.children].forEach(b=>{const on=(b.dataset.e||b.textContent)===pick;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
- if(isHost){const b=document.createElement('button');b.type='button';b.title='Yönetici logosu';b.innerHTML='<i class="bdg"></i>';b.dataset.e='@';b.onclick=()=>{pick='@';mark()};grid.append(b)}
  EMOS.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=()=>{pick=e;mark()};grid.append(b)});
- function openNd(){const lk=!isHost&&ADMOK;pick=isHost?myEmo:PEB[ME];mark();$('ndLock').hidden=!lk;[...grid.children].forEach(b=>b.disabled=lk);inp.value=myName;nd.hidden=false;setTimeout(()=>inp.focus(),50)}
+ function openNd(){const lk=false;pick=isHost?myEmo:PEB[ME];mark();$('ndLock').hidden=!lk;[...grid.children].forEach(b=>b.disabled=lk);inp.value=myName;nd.hidden=false;setTimeout(()=>inp.focus(),50)}
  function closeNd(){nd.hidden=true;if(window.legalBanner)window.legalBanner();if(window.legalRefresh)window.legalRefresh()}
  async function saveNd(){
   const onceki=!!myRole,kod=splitName(inp.value).c;
    if(kod===''){dropCode()}else if(kod&&!await useCode(kod)){log('Kod yanlış.');inp.value=cleanName(inp.value);return}
   myName=cleanName(inp.value);
-  if(isHost){myEmo=pick;PEB[0]=pick&&pick!=='@'?pick:DEMO[0];BDG[0]=pick==='@'?1:0;try{pick?localStorage.setItem('bi_emo_h',pick):localStorage.removeItem('bi_emo_h')}catch(e){}}
-  else if(!ADMOK){myEmo=pick||DEMO[ME];PEB[ME]=myEmo;try{localStorage.setItem('bi_emo',myEmo)}catch(e){}}
+  if(isHost){myEmo=pick;PEB[0]=pick||DEMO[0];BDG[0]=myRole?1:0;try{pick?localStorage.setItem('bi_emo_h',pick):localStorage.removeItem('bi_emo_h')}catch(e){}}
+  else{myEmo=pick||DEMO[ME];PEB[ME]=myEmo;try{localStorage.setItem('bi_emo',myEmo)}catch(e){}}
   try{if(myName){localStorage.setItem('bi_name',myName);localStorage.removeItem('bi_name_skip')}else localStorage.removeItem('bi_name')}catch(e){}
   PN[ME]=myName||dName(ME);
   if(isHost)roster();else send({t:'name',n:myName,e:myEmo,sk:myProof});chips();closeNd();if(!isHost&&!onceki&&myRole)location.reload()}
