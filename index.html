@@ -2579,6 +2579,8 @@ s0.parentNode.insertBefore(s1,s0);
 <!--End of Tawk.to Script-->
 <style>
 body.kb{overflow:hidden}
+/* yazarken sohbet paneli her temada mat: arkadaki sayfa görünmez */
+body.kb .wrap .chat{background:linear-gradient(var(--card),var(--card)),var(--bg)!important}
 body.kb :is(#bGame,#bTawk,#ytn,#gar){display:none!important}
 body.kb #vid{position:fixed!important;z-index:45;margin:0!important;left:0;top:var(--vt);width:100%;height:min(56.25vw,calc(var(--vh)*.5));max-width:none;aspect-ratio:auto;border-radius:0;background:#000}
 body.kb .chat{position:fixed!important;z-index:44;margin:0!important;left:0;width:100%;top:calc(var(--vt) + min(56.25vw,var(--vh)*.5));height:calc(var(--vh) - min(56.25vw,var(--vh)*.5));overflow:hidden;background:var(--card);border-radius:0;padding:6px}
