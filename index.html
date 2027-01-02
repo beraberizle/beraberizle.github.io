@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://*.tawk.to https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/_/ https://cdn.jsdelivr.net/npm/peerjs@1.5.4/ https://cdn.jsdelivr.net/npm/mqtt@5.10.1/ https://www.youtube.com https://s.ytimg.com; style-src 'unsafe-inline' https://*.tawk.to https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://*.tawk.to https://fonts.gstatic.com data:; img-src data: https://i.ytimg.com https://*.tawk.to https://cdn.jsdelivr.net https://tawk.link https://s3.amazonaws.com; media-src 'none'; frame-src https://*.tawk.to https://www.youtube.com https://www.youtube-nocookie.com; connect-src https: wss:; base-uri 'none'; form-action https://*.tawk.to">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/ https://cdn.jsdelivr.net/_/ https://cdn.jsdelivr.net/npm/peerjs@1.5.4/ https://cdn.jsdelivr.net/npm/mqtt@5.10.1/ https://www.youtube.com https://s.ytimg.com https://client.crisp.chat https://settings.crisp.chat; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://client.crisp.chat; font-src https://fonts.gstatic.com data: https://client.crisp.chat; img-src data: https://i.ytimg.com https://cdn.jsdelivr.net https://*.crisp.chat; media-src https://*.crisp.chat; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://*.crisp.chat https://*.crisp.help; connect-src https: wss:; base-uri 'none'; form-action 'none'; worker-src blob: https://client.crisp.chat">
 <title>Beraber İzle</title>
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <style>
@@ -2552,31 +2552,26 @@ mo.observe(document.body,{subtree:true,childList:true,characterData:true,attribu
 .top h1{font-size:20px;overflow:visible}.top .pills{justify-content:flex-end;min-width:0}}
 @media(max-width:560px){.bar.two button{font-size:clamp(12px,3.5vw,14px);padding:0 6px;white-space:normal;line-height:1.2;min-width:0}}
 </style>
-<!--Start of Tawk.to Script-->
+<!--Start of Crisp Script-->
 <script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+window.$crisp=[];window.CRISP_WEBSITE_ID="2e7b30ec-d848-470a-8da1-ff879387f940";
 /* canlı destek: varsayılan balon gizlenir, yerine site rengini kullanan #bTawk gösterilir */
 (function(){
-var b=document.getElementById('bTawk'),n=document.getElementById('tawkN');
-function closed(){Tawk_API.hideWidget();b.hidden=false}
-Tawk_API.onBeforeLoad=function(){Tawk_API.hideWidget()};
-Tawk_API.onLoad=function(){if(Tawk_API.isChatMaximized())b.hidden=true;else closed()};
-Tawk_API.onChatMaximized=function(){b.hidden=true;n.hidden=true};
-Tawk_API.onChatMinimized=closed;
-Tawk_API.onChatHidden=function(){b.hidden=false};
-Tawk_API.onUnreadCountChanged=function(c){n.textContent=c>9?'9+':c;n.hidden=!(c>0)};
-b.onclick=function(){Tawk_API.showWidget();Tawk_API.maximize()};
-})();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b31c805d29a7c43cfd7db13/default';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
+var b=document.getElementById('bTawk'),n=document.getElementById('tawkN'),c=window.$crisp;
+function badge(x){n.textContent=x>9?'9+':x;n.hidden=!(x>0)}
+function unread(){if(c.get)badge(c.get('chat:unread:count'))}
+function closed(){c.push(['do','chat:hide']);b.hidden=false;unread()}
+c.push(['do','chat:hide']);
+c.push(['on','session:loaded',function(){if(!c.is('chat:opened'))closed()}]);
+c.push(['on','chat:opened',function(){b.hidden=true;badge(0)}]);
+c.push(['on','chat:closed',closed]);
+c.push(['on','message:received',function(){setTimeout(function(){if(!c.is('chat:opened'))unread()},300)}]);
+b.onclick=function(){b.hidden=true;c.push(['do','chat:show']);c.push(['do','chat:open'])};
+var s=document.createElement('script');s.src='https://client.crisp.chat/l.js';s.async=true;
+document.head.appendChild(s);
 })();
 </script>
-<!--End of Tawk.to Script-->
+<!--End of Crisp Script-->
 <style>
 body.kb{overflow:hidden}
 /* yazarken sohbet paneli her temada mat: arkadaki sayfa görünmez */
