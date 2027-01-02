@@ -1491,7 +1491,7 @@ function arcMake(id,cv){const A={id,cv:$(cv),me:{s:0,b:0,on:0},ops:[0,1,2,3].map
 const FB=arcMake('fb','fbc'),KULE=arcMake('kule','kulec');
 let arcCol='#e5322d';
 function arcSend(A){A.sent=Date.now();A.ls=A.me.s;send({t:A.id,s:A.me.s,b:A.me.b,on:A.me.on})}
-function arcScore(A){gBoard($(A.id+'sc'),A.ops,A.me,p=>p.s+' · en iyi '+p.b)}
+function arcScore(A){gBoard($(A.id+'sc'),A.ops,A.me,p=>''+p.s)}
 function arcOp(A,m){const n=v=>Math.max(0,Math.min(999999,Math.floor(+v)||0));const p=A.ops[m.f];if(!p||m.f===ME)return;
  p.s=n(m.s);p.b=n(m.b);p.on=m.on?1:0;gdotUp();if(!$('gm').hidden&&gsel===A.id)arcScore(A)}
 function arcOver(A){A.ph=2;window.recPut&&window.recPut(A.id,A.me.s);A.end=Date.now();if(A.me.s>A.me.b){A.me.b=A.me.s;try{localStorage.setItem('bi_'+A.id,A.me.b)}catch(e){}}arcSend(A);arcScore(A)}
@@ -2089,8 +2089,20 @@ function toast(text,btns){const e=$('pmT');clearTimeout(tt);e.textContent=text;c
  e.append(r);e.hidden=false;tt=setTimeout(()=>{e.hidden=true},20000)}
 function play(g){const b=document.querySelector('#gmenu [data-g="'+g+'"]');if(!b)return;if(!$('gm').hidden)gstop();$('gm').hidden=false;gShow('menu');b.click()}
 function whisper(){const x=$('pmIn').value.trim();if(!x)return;if(MOD(x)){log(BLOCKED);return}
- if(post({t:'wsp',x}))line('🤫 Sen → '+N(K),x);close()}
-$('pmW').onclick=whisper;$('pmIn').onkeydown=e=>{if(e.key==='Enter')whisper()};
+ if(post({t:'wsp',x})){line('🤫 Sen → '+N(K),x);stick()}close()}
+/* kalıcı fısıltı: ✕'e basılana kadar ana mesaj kutusu seçilen kişiye gider */
+const wb=document.createElement('div'),wt=document.createElement('span'),wx=document.createElement('button');let W=null;
+wb.hidden=true;wb.style.cssText='justify-content:space-between;align-items:center;gap:8px;font-size:13px';wx.type='button';wx.className='alt';wx.textContent='✕ Herkese yaz';wb.append(wt,wx);
+document.querySelector('.msgrow').before(wb);
+const show=on=>{wb.hidden=!on;wb.style.display=on?'flex':'none'};
+function stick(){W={k:K,n:KN};wt.textContent='🤫 Fısıltı: '+N(K);show(true)}
+wx.onclick=()=>{W=null;show(false)};
+const deliver=()=>{if(!W||editId){sendMsg();return}
+ const x=$('msg').value.trim().slice(0,500);if(!x)return;if(MOD(x)){log(BLOCKED);return}
+ K=W.k;KN=W.n;if(post({t:'wsp',x})){line('🤫 Sen → '+N(K),x);$('msg').value='';typMine(false)}};
+$('bSend').onclick=deliver;$('msg').onkeydown=e=>{if(e.key==='Enter')deliver();else if(e.key==='Escape'&&editId)cancelEdit()};
+$('pmIn').hidden=true;$('pmW').textContent='🤫 Fısılda';$('pmW').style.flex='1';
+$('pmW').onclick=()=>{stick();close();$('msg').focus()};$('pmIn').onkeydown=e=>{if(e.key==='Enter')whisper()};
 $('pmI').onclick=()=>{const g=$('pmG').value;if(post({t:'inv',g})){log('🎮 '+N(K)+' kişisine '+G[g]+' daveti gönderildi');close();play(g)}else close()};
 $('pmM').onclick=()=>{close();openUm(K)};$('pmX').onclick=close;$('pm').onclick=e=>{if(e.target===$('pm'))close()};
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -3017,5 +3029,8 @@ if(document.documentElement.classList.contains('gated')||['intro','nd','cb','lg'
 clearInterval(t);open()},1000);
 })();
 </script>
+<style>#kulesc,#fbsc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+:is(#kulesc,#fbsc) .gr{margin:0;min-width:0;padding:4px 8px;font-size:13px;gap:6px}
+:is(#kulesc,#fbsc) .gr>span:first-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style>
 </body>
 </html>
