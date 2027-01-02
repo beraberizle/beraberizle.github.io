@@ -2875,5 +2875,75 @@ function fit(){for(const [g,c] of games){if(!g||!c||!g.offsetParent)continue;
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(fit));games.forEach(([g])=>g&&ro.observe(g))}
 addEventListener('resize',()=>requestAnimationFrame(fit))})();
 </script>
+<style id="iphone-menu">
+/* ===== oyun menüsü: iPhone görünümü (yalnızca liste ekranında) ===== */
+#gm:has(#gmenu:not([hidden])) .gbox{position:relative;box-sizing:border-box;display:flex;flex-direction:column;width:min(340px,100%,calc((100dvh - 24px)*.52));min-width:min(290px,100%);height:min(680px,calc(100dvh - 24px));padding:12px 14px 22px;border:9px solid #0b0b0d;border-radius:52px;box-shadow:0 0 0 2px #8e8e93,0 20px 50px #0008;overflow:auto}
+.ist,.ibg{display:none}
+#gm:has(#gmenu:not([hidden])) .gbox{isolation:isolate;background:var(--bg);color:var(--tx)}
+#gm:has(#gmenu:not([hidden])) .ist{display:flex;flex:none;position:relative;align-items:center;height:30px;margin-bottom:16px;font:600 15px/1 -apple-system,system-ui,sans-serif}
+.ist span{padding-left:14px}
+.ist i{position:absolute;left:50%;top:0;width:96px;height:29px;margin-left:-48px;border-radius:999px;background:#000}
+.ist i::after{content:"";position:absolute;right:11px;top:9px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#25355c 30%,#0c0f18 65%)}
+#gm:has(#gmenu:not([hidden])) .ibg{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:43px}
+#gm:has(#gmenu:not([hidden])) .gbox::after{content:"";position:absolute;left:50%;bottom:7px;width:110px;height:5px;margin-left:-55px;border-radius:3px;background:var(--tx)}
+#gm:has(#gmenu:not([hidden])) .gtop{order:2;justify-content:center;margin:auto 0 0;padding-top:10px}
+#gm:has(#gmenu:not([hidden])) #gtit{display:none}
+#gm #gx:is(*){min-height:36px}
+#gm:has(#gmenu:not([hidden])) #gx{background:var(--card);color:var(--tx);border:0;box-shadow:none;border-radius:20px;padding:0 20px}
+#gm #gmenu:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;align-content:start}
+#gm #gmenu .gcard{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;color:var(--tx);text-align:center;font-size:12px;font-weight:600;line-height:1.2;text-shadow:0 0 4px var(--bg),0 0 4px var(--bg)}
+#gm #gmenu .gcard .ge{display:grid;place-items:center;width:62px;height:62px;border-radius:15px;font-size:34px;text-shadow:none;background:linear-gradient(#fff,#dfe3ee);box-shadow:0 3px 8px #0005}
+#gm #gmenu .gcard:active .ge{filter:brightness(.75)}
+#gm #gmenu small{display:none}
+#gm #gmenu small.on{display:block;font-size:10px;color:#fff;background:#1f8f5c;border-radius:8px;padding:1px 6px;margin:2px auto 0;max-width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:none}
+</style>
+<script>
+(()=>{const g=document.getElementById('gm'),b=g&&g.querySelector('.gbox');if(!b)return;
+const el=(c,h)=>{const e=document.createElement('div');e.className=c;e.setAttribute('aria-hidden','true');e.innerHTML=h||'';return e};
+const bg=el('ibg'),bg2=el('ibg'),st=el('ist','<span></span><i></i>');b.prepend(bg,bg2,st);
+const copy=(to,cs)=>{for(const k of ['backgroundColor','backgroundImage','backgroundPosition','backgroundSize','backgroundRepeat'])to.style[k]=cs[k];
+ if(/vw|vh/.test(cs.backgroundSize))to.style.backgroundSize='100% auto'};
+const sync=()=>{st.firstChild.textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ if(g.hidden)return;copy(bg,getComputedStyle(document.body));
+ const p=getComputedStyle(document.body,'::before'),on=p.content!=='none'&&p.display!=='none';bg2.style.backgroundImage='none';bg2.style.backgroundColor='transparent';
+ if(on){copy(bg2,p);bg2.style.opacity=p.opacity}};
+new MutationObserver(sync).observe(g,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class','style']});
+sync();setInterval(sync,5000)})();
+</script>
+<style id="iphone-notif">
+.ibn{position:absolute;z-index:5;left:9px;right:9px;top:50px;padding:11px 12px;border-radius:22px;background:rgba(245,245,247,.94);color:#111;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 24px #0005;font:13px/1.3 -apple-system,system-ui,sans-serif;text-align:left;animation:ibn .35s ease-out;cursor:pointer}
+.ibn[hidden]{display:none}
+@keyframes ibn{from{opacity:0;transform:translateY(-40px) scale(.85)}}
+.ibn-r{display:flex;gap:10px;align-items:center}
+.ibn-i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:linear-gradient(#6ee07a,#1fb443);font-size:21px}
+.ibn-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ibn-h{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.ibn-h small{font-weight:400;color:#6e6e73}
+.ibn-x{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ibn-b{display:flex;gap:8px;margin-top:9px}
+#gm .ibn-b button{flex:1;margin:0;min-height:34px;border:0;border-radius:11px;background:#dcdce1;color:#0a66d8;font:600 13px -apple-system,system-ui,sans-serif;box-shadow:none;text-shadow:none}
+body:has(#gm:not([hidden]) #gmenu:not([hidden])) #pmT{display:none}
+</style>
+<script>
+(()=>{const g=document.getElementById('gm'),m=document.getElementById('gmenu'),b=g&&g.querySelector('.gbox'),log=document.getElementById('log'),pt=document.getElementById('pmT');if(!b||!m||!log)return;
+const n=document.createElement('div');n.className='ibn';n.hidden=true;n.setAttribute('role','alert');b.append(n);
+let tm;const open=()=>!g.hidden&&!m.hidden,hide=()=>{n.hidden=true;clearTimeout(tm)};
+const div=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
+const show=(icon,title,text,btns,ms)=>{hide();const r=div('ibn-r'),t=div('ibn-t'),h=div('ibn-h'),a=document.createElement('span'),w=document.createElement('small');
+ a.textContent=title;w.textContent='şimdi';h.append(a,w);t.append(h,div('ibn-x',text));r.append(div('ibn-i',icon),t);n.replaceChildren(r);
+ if(btns.length){const x=div('ibn-b');btns.forEach(o=>{const k=document.createElement('button');k.textContent=o.textContent;k.onclick=e=>{e.stopPropagation();hide();o.click()};x.append(k)});n.append(x)}
+ n.hidden=false;tm=setTimeout(hide,ms)};
+new MutationObserver(l=>{if(!open())return;for(const r of l)for(const d of r.addedNodes){
+ if(!d.classList||!d.classList.contains('m')||['me','sys','wsp'].some(c=>d.classList.contains(c)))continue;
+ const nm=d.querySelector('.nm'),tx=d.querySelector('.tx');
+ show('💬',nm?nm.textContent:'Yeni mesaj',tx?tx.textContent:'Yeni bir mesaj gönderdi',[],6000);
+ n.onclick=()=>{hide();document.getElementById('gx').click();d.scrollIntoView({block:'center'})}}}).observe(log,{childList:true});
+const toast=()=>{if(!pt||pt.hidden){return}if(!open())return;n.onclick=null;
+ const text=[...pt.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join('');
+ show('🎮','Beraber İzle',text,[...pt.querySelectorAll('button')],20000)};
+if(pt)new MutationObserver(toast).observe(pt,{childList:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(!open())hide()}).observe(g,{subtree:true,attributes:true,attributeFilter:['hidden']})})();
+</script>
 </body>
 </html>
