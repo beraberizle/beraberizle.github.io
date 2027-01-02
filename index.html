@@ -2561,12 +2561,13 @@ var b=document.getElementById('bTawk'),n=document.getElementById('tawkN'),c=wind
 function badge(x){n.textContent=x>9?'9+':x;n.hidden=!(x>0)}
 function unread(){if(c.get)badge(c.get('chat:unread:count'))}
 function closed(){c.push(['do','chat:hide']);b.hidden=false;unread()}
+b.hidden=false;
 c.push(['do','chat:hide']);
 c.push(['on','session:loaded',function(){if(!c.is('chat:opened'))closed()}]);
 c.push(['on','chat:opened',function(){b.hidden=true;badge(0)}]);
 c.push(['on','chat:closed',closed]);
 c.push(['on','message:received',function(){setTimeout(function(){if(!c.is('chat:opened'))unread()},300)}]);
-b.onclick=function(){b.hidden=true;c.push(['do','chat:show']);c.push(['do','chat:open'])};
+b.onclick=function(){c.push(['do','chat:show']);c.push(['do','chat:open'])};
 var s=document.createElement('script');s.src='https://client.crisp.chat/l.js';s.async=true;
 document.head.appendChild(s);
 })();
